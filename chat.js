@@ -22,7 +22,8 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .cuenta img{width:100%;height:100%}
 .cuenta [hidden],#chat[hidden],#chat [hidden],#menu[hidden]{display:none!important}
 #menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(15,27,51,.18);z-index:60;white-space:nowrap;font-size:14px;color:#0f1b33}
-#menu button{width:100%;border-radius:8px;height:34px;margin-top:8px;font-weight:600}
+#nombre{display:block;text-align:center}
+#menu button{display:flex;width:100%;border-radius:8px;height:34px;margin-top:10px;font-weight:600}
 #acceso{margin:auto;border:0;border-radius:16px;padding:28px 24px;width:min(340px,92vw);text-align:center;box-shadow:0 20px 60px rgba(15,27,51,.35);color:#0f1b33}
 #acceso::backdrop{background:rgba(15,27,51,.55)}
 #acceso h2{font-size:20px;margin:0 0 8px}#acceso h2::after{display:none}
