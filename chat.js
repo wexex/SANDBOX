@@ -21,6 +21,8 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .cuenta button{width:38px;height:38px;border-radius:50%;border:1px solid var(--linea,#e3e8f0);background:#fff;color:var(--color,#1d4ed8);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;overflow:hidden;font:700 15px system-ui}
 .cuenta img{width:100%;height:100%}
 .cuenta [hidden],#chat[hidden],#chat [hidden],#menu[hidden]{display:none!important}
+#b-chat{background:#6366f1;border:0;cursor:pointer;font:700 17px "Inter",system-ui,sans-serif}
+#b-chat[hidden]{display:none!important}
 #menu{position:absolute;right:0;top:46px;background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(15,27,51,.18);z-index:60;white-space:nowrap;font-size:14px;color:#0f1b33}
 #nombre{display:block;text-align:center}
 #menu button{display:flex;width:100%;border-radius:8px;height:34px;margin-top:10px;font-weight:600}
@@ -51,7 +53,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 
 document.querySelector(".barra").insertAdjacentHTML("beforeend", `<div class="cuenta">
 <button id="b-entrar" title="Iniciar sesión o registrarse" aria-label="Iniciar sesión o registrarse con Google">${google}</button>
-<button id="b-chat" title="Chat" aria-label="Abrir el chat" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></button>
 <button id="b-perfil" title="Mi cuenta" aria-label="Mi cuenta" hidden></button>
 <div id="menu" hidden><span id="nombre"></span><button id="b-salir">Cerrar sesión</button></div>
 </div>`);
@@ -79,6 +80,9 @@ Al escribir en este chat acepta estas normas.</p></div>
 <p id="aviso" role="alert"></p>
 <form id="envio"><textarea id="texto" rows="2" maxlength="1000" placeholder="Escriba su mensaje…" required></textarea><button>Enviar</button></form>
 </aside>`);
+
+// El chat va el primero de los botones flotantes.
+document.querySelector(".flotantes").insertAdjacentHTML("afterbegin", '<button type="button" id="b-chat" class="flotante" aria-label="Abrir el chat" hidden>Chat</button>');
 
 const $ = id => document.getElementById(id);
 const bienvenida = $("bienvenida");
