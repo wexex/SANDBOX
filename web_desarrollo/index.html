@@ -80,6 +80,8 @@
   .calc fieldset label { display: inline-block; margin-right: 14px; }
   .c-resultado { background: #fff; border-radius: 10px; padding: 14px; margin: 12px 0; font-size: 15px; }
   .c-aviso { font-size: 13px; color: var(--suave); }
+  .f-privacidad { font-size: 14px; }
+  #f-contacto input[type=text], #f-contacto textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cfd6e4; font-size: 15px; margin: 4px 0 10px; font-family: inherit; }
 </style>
 </head>
 <body>
@@ -251,6 +253,32 @@
   <p>Somos un equipo reducido especializado en el desarrollo de sitios web para negocios locales. Nuestro enfoque es claro: páginas sencillas, rápidas y bien adaptadas a dispositivos móviles.</p>
   <p>Combinamos herramientas actuales y automatización para ofrecer presupuestos cerrados y plazos reducidos. Antes de comenzar confirmamos el alcance y el importe, y explicamos cada paso con un lenguaje claro.</p>
 </section>
+
+<section id="formulario">
+  <h2>Escríbanos un mensaje</h2>
+  <div class="calc">
+    <form id="f-contacto" novalidate>
+      <label>Nombre<input type="text" name="nombre" required></label>
+      <label>Teléfono o correo<input type="text" name="contacto" required></label>
+      <label>Qué necesita<textarea name="mensaje" rows="3"></textarea></label>
+      <label class="f-privacidad"><input type="checkbox" name="privacidad" required> Acepto que guarden mis datos para responder a mi consulta. <a href="#privacidad">Más información</a></label>
+      <button class="boton" type="submit">Enviar</button>
+      <p id="f-estado" class="c-aviso" aria-live="polite"></p>
+    </form>
+    <p class="c-aviso">Formulario en preparación: se activa cuando esté la política de privacidad definitiva.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var f = document.getElementById('f-contacto');
+    var estado = document.getElementById('f-estado');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Sin destino todavía: no se envía nada hasta activar la hoja de cálculo.
+      estado.textContent = 'Este formulario todavía no está activo. Mientras tanto, escríbanos por WhatsApp o correo.';
+    });
+  })();
+</script>
 
 <section id="contacto" class="contacto">
   <h2>Contacto</h2>
