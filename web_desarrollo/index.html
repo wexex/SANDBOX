@@ -72,6 +72,14 @@
   .b-landing { grid-area: landing; } .b-negocio { grid-area: negocio; } .b-ajuste { grid-area: ajuste; }
   @media (max-width: 640px) { .bento { grid-template-columns: 1fr; grid-template-areas: "titular" "landing" "negocio" "ajuste"; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  /* Calculadora orientativa */
+  .calc { max-width: 560px; margin: 0 auto; background: var(--claro); border-radius: 16px; padding: 24px; }
+  .calc label { display: block; margin: 8px 0; font-size: 15px; }
+  .calc select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cfd6e4; font-size: 15px; margin-top: 4px; }
+  .calc fieldset { border: 0; padding: 0; margin: 12px 0; }
+  .calc fieldset label { display: inline-block; margin-right: 14px; }
+  .c-resultado { background: #fff; border-radius: 10px; padding: 14px; margin: 12px 0; font-size: 15px; }
+  .c-aviso { font-size: 13px; color: var(--suave); }
 </style>
 </head>
 <body>
@@ -178,6 +186,46 @@
     <li>Presupuesto cerrado: conocerá el importe total antes de comenzar.</li>
   </ul>
 </section>
+
+<section id="calculadora">
+  <h2>Calcule una estimación orientativa</h2>
+  <div class="calc">
+    <label>Tipo de web
+      <select id="c-tipo">
+        <option value="49" data-dias="1–3 días">Landing (desde 49 €)</option>
+        <option value="150" data-dias="3–7 días">Web de negocio (desde 150 €)</option>
+      </select>
+    </label>
+    <fieldset>
+      <legend>Extras (a consultar)</legend>
+      <label><input type="checkbox" class="c-extra" value="Reservas"> Reservas</label>
+      <label><input type="checkbox" class="c-extra" value="Galería"> Galería</label>
+      <label><input type="checkbox" class="c-extra" value="Textos legales"> Textos legales</label>
+    </fieldset>
+    <div class="c-resultado" id="c-resultado" aria-live="polite"></div>
+    <p class="c-aviso">Es una estimación orientativa, no un precio cerrado. El presupuesto final se le envía antes de empezar.</p>
+    <a class="boton" id="c-whatsapp" href="#" target="_blank" rel="noopener">Pedir esto por WhatsApp</a>
+  </div>
+</section>
+<script>
+  (function () {
+    var tipo = document.getElementById('c-tipo');
+    var res = document.getElementById('c-resultado');
+    var wa = document.getElementById('c-whatsapp');
+    function calcular() {
+      var op = tipo.options[tipo.selectedIndex];
+      var extras = Array.prototype.map.call(document.querySelectorAll('.c-extra:checked'), function (e) { return e.value; });
+      res.innerHTML = '<strong>Desde ' + op.value + ' €</strong> · plazo orientativo ' + op.dataset.dias +
+        (extras.length ? '<br>Extras pedidos: ' + extras.join(', ') + ' (precio a consultar)' : '');
+      var texto = 'Hola, me gustaría un presupuesto: ' + op.text.split(' (')[0] +
+        (extras.length ? ' con ' + extras.join(', ') : '') + '.';
+      wa.href = 'https://wa.me/34623612658?text=' + encodeURIComponent(texto);
+    }
+    tipo.addEventListener('change', calcular);
+    document.querySelectorAll('.c-extra').forEach(function (e) { e.addEventListener('change', calcular); });
+    calcular();
+  })();
+</script>
 
 <section id="precios">
   <h2>Tarifas orientativas</h2>
