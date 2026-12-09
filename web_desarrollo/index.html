@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desarrollo web para negocios locales · Páginas web profesionales</title>
+<meta name="description" content="Diseño y desarrollo de páginas web para negocios locales: restaurantes, talleres, clínicas y comercios. Presupuesto cerrado, plazos definidos y adaptación a dispositivos móviles.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Desarrollo web para negocios locales · Presupuesto cerrado y plazos definidos">
+<meta property="og:description" content="Páginas web para restaurantes, talleres, clínicas y comercios. Solicite presupuesto sin compromiso.">
+<meta name="theme-color" content="#2563eb">
+<style>
+  :root { --color: #2563eb; --oscuro: #14213d; --suave: #5b6578; --claro: #f3f6fc; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: var(--oscuro); line-height: 1.55; }
+  .aviso { background: #fff4d6; color: #7a5a00; text-align: center; font-size: 13px; padding: 8px; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e6eaf2; z-index: 5; }
+  .barra { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: auto; padding: 14px 24px; }
+  .marca { font-weight: 800; color: var(--color); }
+  nav a { margin-left: 18px; color: var(--oscuro); text-decoration: none; font-size: 14px; }
+  .hero { text-align: center; padding: 76px 24px 64px; background: linear-gradient(180deg, var(--claro), #fff); }
+  .hero h1 { font-size: clamp(28px, 5vw, 46px); margin: 0 0 14px; }
+  .hero p { color: var(--suave); font-size: 18px; max-width: 640px; margin: 0 auto 26px; }
+  .boton { display: inline-block; background: var(--color); color: #fff; padding: 14px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; font-size: 16px; }
+  section { max-width: 1000px; margin: auto; padding: 54px 24px; scroll-margin-top: 70px; }
+  h2 { text-align: center; margin: 0 0 30px; font-size: 28px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+  .tarjeta { border: 1px solid #e6eaf2; border-radius: 12px; padding: 22px; }
+  .tarjeta h3 { margin: 0 0 8px; }
+  .tarjeta p { margin: 0; color: var(--suave); font-size: 15px; }
+  .precio { font-size: 30px; font-weight: 800; color: var(--color); margin: 6px 0; }
+  .pasos { counter-reset: p; display: grid; gap: 14px; max-width: 640px; margin: auto; padding: 0; list-style: none; }
+  .pasos li { counter-increment: p; background: var(--claro); border-radius: 10px; padding: 14px 18px 14px 56px; position: relative; }
+  .pasos li::before { content: counter(p); position: absolute; left: 16px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: var(--color); color: #fff; text-align: center; line-height: 28px; font-weight: 700; }
+  details { border: 1px solid #e6eaf2; border-radius: 10px; padding: 14px 18px; max-width: 720px; margin: 0 auto 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--suave); margin: 10px 0 0; }
+  .contacto { background: var(--oscuro); color: #fff; max-width: none; text-align: center; }
+  .contacto a { color: #fff; }
+  .contacto .boton { background: #fff; color: var(--oscuro); margin-top: 8px; }
+  footer { text-align: center; color: var(--suave); font-size: 13px; padding: 22px; }
+  .para { text-align: center; }
+  .para img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 12px; }
+  .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .galeria img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; display: block; }
+  .incluye { max-width: 720px; margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .incluye li { background: var(--claro); border-radius: 10px; padding: 12px 16px 12px 44px; position: relative; }
+  .incluye li::before { content: "✓"; position: absolute; left: 16px; color: var(--color); font-weight: 800; }
+  .quienes { max-width: 720px; text-align: center; }
+  .quienes p { color: var(--suave); font-size: 17px; }
+  .flotantes { position: fixed; right: 16px; bottom: 16px; z-index: 20; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .flotante { color: #fff; text-decoration: none; font-weight: 700; padding: 13px 18px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .flotante.llamar { background: var(--color); }
+  .flotante.wasa { background: #25a244; }
+  .flotante.correo { background: var(--oscuro); }
+  @media (max-width: 640px) {
+    .barra { flex-direction: column; gap: 6px; padding: 10px 16px; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; }
+    nav a { margin: 0; padding: 4px 8px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barra">
+    <div class="marca">Desarrollo web para negocios</div>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#precios">Precios</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#quienes">Quiénes somos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Páginas web profesionales para su negocio</h1>
+  <p>Diseñamos páginas de aterrizaje y sitios web a medida para negocios locales, con presupuesto cerrado, plazos definidos y una comunicación clara.</p>
+</div>
+
+<section id="servicios">
+  <h2>Servicios</h2>
+  <div class="rejilla">
+    <div class="tarjeta"><h3>Catálogo de productos</h3><p>Presentación de sus productos y precios, con una actualización sencilla desde una hoja de Google Sheets.</p></div>
+    <div class="tarjeta"><h3>Web de negocio local</h3><p>Horarios, ubicación, servicios y datos de contacto. Indicada para restaurantes, talleres y clínicas.</p></div>
+    <div class="tarjeta"><h3>Mejora de su web actual</h3><p>Actualizamos su sitio existente: adaptación a móviles, velocidad de carga y revisión de textos.</p></div>
+  </div>
+</section>
+
+<section id="paraquien" style="background:#fff">
+  <h2>A quién va dirigido</h2>
+  <div class="rejilla" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="tarjeta para"><img src="img/restaurante-1.jpg" alt="Restaurante con mesas de madera y ventanales" loading="lazy"><h3>Restaurantes y bares</h3><p>Carta, horarios, ubicación y reservas por WhatsApp.</p></div>
+    <div class="tarjeta para"><img src="img/taller-1.jpg" alt="Taller mecánico limpio y ordenado" loading="lazy"><h3>Talleres y servicios</h3><p>Descripción de servicios, tarifas y solicitud de cita.</p></div>
+    <div class="tarjeta para"><img src="img/tienda-1.jpg" alt="Tienda de barrio con estanterías de productos" loading="lazy"><h3>Comercios locales</h3><p>Catálogo sencillo, actualizable desde una hoja de cálculo.</p></div>
+  </div>
+</section>
+
+<section id="ejemplos">
+  <h2>Ejemplos de negocios</h2>
+  <div class="galeria">
+    <img src="img/restaurante-2.jpg" alt="Barra de tapas con azulejos sevillanos" loading="lazy">
+    <img src="img/restaurante-3.jpg" alt="Clientes comiendo en un restaurante sevillano" loading="lazy">
+    <img src="img/restaurante-4.jpg" alt="Plato servido en la mesa de un restaurante" loading="lazy">
+    <img src="img/taller-2.jpg" alt="Mecánico revisando un coche con una lámpara" loading="lazy">
+    <img src="img/taller-3.jpg" alt="Recepción de un taller con mostrador" loading="lazy">
+    <img src="img/taller-4.jpg" alt="Herramientas colgadas en la pared de un taller" loading="lazy">
+    <img src="img/tienda-2.jpg" alt="Dependienta atendiendo en una panadería" loading="lazy">
+    <img src="img/tienda-3.jpg" alt="Mostrador con vitrina de bollería y pan" loading="lazy">
+    <img src="img/tienda-4.jpg" alt="Vista general de una panadería-cafetería" loading="lazy">
+  </div>
+</section>
+
+<section id="ejemplos">
+  <h2>Ejemplos</h2>
+  <div class="rejilla">
+    <div class="tarjeta"><h3>Web de restaurante</h3><p>Demostración con carta, horarios y contacto. Permite probar distintos colores y formas para comprobar cómo se adapta a cada negocio.</p><p style="margin-top:14px"><a class="boton" href="https://wexex.github.io/demo-web-restaurante/" target="_blank" rel="noopener">Ver la demostración →</a></p></div>
+    <div class="tarjeta"><h3>Aplicaciones de Google Sheets</h3><p>Hojas de cálculo que automatizan tareas (recordatorios, inventario, facturas) para ahorrar tiempo en la gestión diaria.</p><p style="margin-top:14px"><a class="boton" href="https://wexex.github.io/web-apps-sheets/" target="_blank" rel="noopener">Ver el sitio →</a></p></div>
+  </div>
+</section>
+
+<section id="proceso" style="background:#fff">
+  <h2>Cómo trabajamos</h2>
+  <ol class="pasos">
+    <li><strong>Reunión inicial.</strong> Nos explica su actividad y sus necesidades.</li>
+    <li><strong>Presupuesto cerrado.</strong> Detallamos lo que incluye y lo que no.</li>
+    <li><strong>Revisión previa.</strong> Podrá ver la web en un enlace antes de dar su conformidad.</li>
+    <li><strong>Publicación y soporte.</strong> Publicamos el sitio y le explicamos cómo modificar lo básico.</li>
+  </ol>
+</section>
+
+<section id="incluye">
+  <h2>Qué incluye siempre</h2>
+  <ul class="incluye">
+    <li>Versión adaptada a dispositivos móviles.</li>
+    <li>Explicación clara sobre el dominio, el alojamiento y el proceso de publicación.</li>
+    <li>Un ajuste pequeño de texto o imagen sin coste durante 30 días tras la publicación.</li>
+    <li>Presupuesto cerrado: conocerá el importe total antes de comenzar.</li>
+  </ul>
+</section>
+
+<section id="precios">
+  <h2>Tarifas orientativas</h2>
+  <div class="rejilla">
+    <div class="tarjeta"><h3>Landing</h3><div class="precio">desde 49 €</div><p>Una página con formulario o contacto por WhatsApp, adaptada a móviles.</p></div>
+    <div class="tarjeta"><h3>Web de negocio</h3><div class="precio">desde 150 €</div><p>De 3 a 5 secciones: servicios, horarios, ubicación y contacto.</p></div>
+    <div class="tarjeta"><h3>Extras</h3><div class="precio">a consultar</div><p>Reservas, carta editable, galería, textos legales, etc.</p></div>
+  </div>
+  <p style="text-align:center;color:var(--suave);font-size:14px;margin-top:16px">Tarifas de partida; el importe final se acuerda antes de comenzar el trabajo.</p>
+</section>
+
+<section id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuál es el plazo de entrega?</summary><p>Una página de aterrizaje, entre 1 y 3 días. Una web de negocio, entre 3 y 7 días, en función de la rapidez con la que recibamos sus textos e imágenes.</p></details>
+  <details><summary>¿Qué incluye el precio?</summary><p>El diseño, la versión para móviles, la publicación y un ajuste pequeño de texto o imagen sin coste durante 30 días. Cualquier aspecto no incluido se indica previamente en el presupuesto.</p></details>
+  <details><summary>¿Es obligatorio contratar mantenimiento?</summary><p>No es obligatorio. Si desea que nos encarguemos de las modificaciones y los avisos, se ofrece como servicio aparte con una tarifa clara.</p></details>
+  <details><summary>¿Qué ocurre si no dispongo de textos ni imágenes?</summary><p>Le ayudamos a prepararlos o utilizamos contenido provisional para que pueda valorar el resultado.</p></details>
+  <details><summary>¿Puedo solicitar cambios posteriores?</summary><p>Sí. Los cambios pequeños, como un horario o un precio, se realizan con rapidez.</p></details>
+</section>
+
+<section id="quienes" class="quienes">
+  <h2>Quiénes somos</h2>
+  <p>Somos un equipo reducido especializado en el desarrollo de sitios web para negocios locales. Nuestro enfoque es claro: páginas sencillas, rápidas y bien adaptadas a dispositivos móviles.</p>
+  <p>Combinamos herramientas actuales y automatización para ofrecer presupuestos cerrados y plazos reducidos. Antes de comenzar confirmamos el alcance y el importe, y explicamos cada paso con un lenguaje claro.</p>
+</section>
+
+<section id="contacto" class="contacto">
+  <h2>Contacto</h2>
+  <p>Cuéntenos su actividad y qué espera de su sitio web. Le responderemos con una propuesta.</p>
+  <p style="font-size:14px;opacity:.85">Puede contactarnos por teléfono, WhatsApp o correo electrónico mediante los botones situados abajo a la derecha.</p>
+</section>
+
+<div class="flotantes">
+  <a class="flotante llamar" href="tel:+34623612658" aria-label="Llamar por teléfono">Llamar</a>
+  <a class="flotante correo" href="mailto:hola.wexex@gmail.com?subject=Solicitud%20de%20presupuesto" aria-label="Enviar un correo electrónico">Correo</a>
+  <a class="flotante wasa" href="https://wa.me/34623612658?text=Buenos%20d%C3%ADas%2C%20me%20gustar%C3%ADa%20solicitar%20un%20presupuesto%20para%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
+</div>
+
+<footer>© <span id="anio"></span> · Desarrollo web para negocios locales</footer>
+<script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+</body>
+</html>
