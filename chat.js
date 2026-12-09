@@ -121,8 +121,14 @@ onAuthStateChanged(auth, user => {
   $("nombre").textContent = user.displayName || user.email;
 
   const q = query(collection(db, "chats", user.uid, "mensajes"), orderBy("creado"), limitToLast(100));
+  // Cada recarga empieza con el chat limpio: lo anterior sigue guardado, pero no se muestra al cliente.
+  let anteriores = null;
   parar = onSnapshot(q, snap => {
-    $("lista").replaceChildren(bienvenida, ...snap.docs.map(d => {
+    if (!anteriores) {
+      if (snap.metadata.fromCache) return;
+      anteriores = new Set(snap.docs.filter(d => !d.metadata.hasPendingWrites).map(d => d.id));
+    }
+    $("lista").replaceChildren(bienvenida, ...snap.docs.filter(d => !anteriores.has(d.id)).map(d => {
       const p = document.createElement("p");
       p.className = d.data().autor === "wexex" ? "wexex" : "cliente";
       p.textContent = d.data().texto;
