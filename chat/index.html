@@ -15,9 +15,6 @@ button{font:inherit;border:0;border-radius:10px;padding:10px 16px;background:#63
 button:disabled{opacity:.4;cursor:default}
 button.suave{background:#334155;padding:6px 12px;font-size:.85rem}
 [hidden]{display:none!important}
-.caja{background:#1e293b;border-radius:14px;padding:18px;overflow:auto}
-ol{margin:12px 0 16px 20px;line-height:1.6;font-size:.92rem}
-label{display:flex;gap:8px;align-items:center;margin-bottom:14px}
 #lista{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:0}
 .m{max-width:85%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .cliente{align-self:flex-end;background:#6366f1}
@@ -31,22 +28,20 @@ textarea{flex:1;font:inherit;border:1px solid #334155;border-radius:10px;padding
 <main>
 <header><h1>💬 Chat con Wexex Webs</h1><button id="salir" class="suave" hidden>Salir</button></header>
 
-<section id="entrada" class="caja">
-<p>Normas del chat:</p>
-<ol>
-<li>Trato respetuoso por ambas partes; no se admiten insultos ni spam.</li>
-<li>El chat es para consultas sobre webs y servicios.</li>
-<li>No envíe contraseñas, datos bancarios, DNI ni datos de salud.</li>
-<li>Respondemos en cuanto sea posible; no es un servicio de urgencias.</li>
-<li>Los precios del chat son orientativos hasta que haya presupuesto por escrito.</li>
-<li>La conversación se guarda para atenderle y puede analizarse con herramientas de IA.</li>
-<li>Puede pedir que borremos su conversación.</li>
-</ol>
-<label><input type="checkbox" id="acepto"> He leído y acepto las normas</label>
-<button id="entrar" disabled>Entrar con Google</button>
-</section>
+<div id="lista">
+<div id="bienvenida" class="m wexex">👋 ¡Hola! Soy Wexex Webs, cuénteme qué web necesita.
 
-<div id="lista" hidden></div>
+• Trato respetuoso; sin insultos ni spam.
+• Chat para consultas sobre webs y servicios.
+• No envíe contraseñas, datos bancarios, DNI ni datos de salud.
+• Respondemos en cuanto sea posible; no es un servicio de urgencias.
+• Precios orientativos hasta que haya presupuesto por escrito.
+• La conversación se guarda y puede analizarse con herramientas de IA.
+• Puede pedir que la borremos.
+
+Al escribir en este chat acepta estas normas.</div>
+</div>
+<button id="entrar">Entrar con Google para escribir</button>
 <form id="form" hidden>
 <textarea id="texto" rows="2" maxlength="1000" placeholder="Escriba su mensaje…" required></textarea>
 <button>Enviar</button>
@@ -71,9 +66,9 @@ const app = initializeApp({
 const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const aviso = t => $("aviso").textContent = t;
+const bienvenida = $("bienvenida");
 let parar = null;
 
-$("acepto").onchange = e => $("entrar").disabled = !e.target.checked;
 $("entrar").onclick = () => signInWithPopup(auth, new GoogleAuthProvider())
   .catch(e => aviso("No se pudo entrar (" + e.code + ")."));
 $("salir").onclick = () => signOut(auth);
@@ -82,13 +77,13 @@ onAuthStateChanged(auth, user => {
   if (parar) parar();
   parar = null;
   aviso("");
-  $("lista").replaceChildren();
-  $("entrada").hidden = !!user;
-  $("lista").hidden = $("form").hidden = $("salir").hidden = !user;
+  $("lista").replaceChildren(bienvenida);
+  $("entrar").hidden = !!user;
+  $("form").hidden = $("salir").hidden = !user;
   if (!user) return;
   const q = query(collection(db, "chats", user.uid, "mensajes"), orderBy("creado"), limitToLast(100));
   parar = onSnapshot(q, snap => {
-    $("lista").replaceChildren(...snap.docs.map(d => {
+    $("lista").replaceChildren(bienvenida, ...snap.docs.map(d => {
       const p = document.createElement("p");
       p.className = "m " + (d.data().autor === "wexex" ? "wexex" : "cliente");
       p.textContent = d.data().texto;
