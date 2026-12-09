@@ -98,9 +98,18 @@
   .boton { transition: transform .15s ease, background .2s ease; }
   .boton:hover { transform: translateY(-1px); }
   .b-titular h1 { background: linear-gradient(90deg, var(--oscuro), var(--color)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* Más dinamismo: cabecera que se encoge, barra de progreso y botón con brillo */
+  header { transition: box-shadow .3s ease, padding .3s ease; }
+  header.bajada { box-shadow: 0 6px 18px rgba(20,33,61,.10); }
+  .progreso { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--color), #60a5fa); z-index: 10; }
+  .boton { position: relative; overflow: hidden; }
+  .boton::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); }
+  .boton:hover::after { left: 125%; transition: left .6s ease; }
+  @media (prefers-reduced-motion: reduce) { .progreso { display: none; } .boton::after { display: none; } }
 </style>
 </head>
 <body>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
 
 <header>
   <div class="barra">
@@ -310,5 +319,18 @@
 
 <footer>© <span id="anio"></span> · Desarrollo web para negocios locales</footer>
 <script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+<script>
+  (function () {
+    var barra = document.getElementById('progreso');
+    var cab = document.querySelector('header');
+    function actualizar() {
+      var alto = document.documentElement.scrollHeight - window.innerHeight;
+      barra.style.width = (alto > 0 ? (window.scrollY / alto) * 100 : 0) + '%';
+      cab.classList.toggle('bajada', window.scrollY > 10);
+    }
+    window.addEventListener('scroll', actualizar, { passive: true });
+    actualizar();
+  })();
+</script>
 </body>
 </html>
