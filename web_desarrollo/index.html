@@ -60,6 +60,18 @@
     nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; }
     nav a { margin: 0; padding: 4px 8px; font-size: 14px; }
   }
+  /* Portada en cuadrícula (Bento) */
+  .bento { max-width: 1000px; margin: 40px auto 0; padding: 0 24px; display: grid; gap: 14px; grid-template-columns: 1fr 1fr; grid-template-areas: "titular titular" "landing negocio" "ajuste ajuste"; }
+  .b-titular { grid-area: titular; background: var(--claro); border-radius: 16px; padding: 36px 28px; }
+  .b-titular h1 { font-size: clamp(26px, 5vw, 40px); margin: 6px 0 10px; }
+  .b-titular p { color: var(--suave); margin: 0 0 18px; }
+  .b-etiqueta { color: var(--color); font-weight: 700; font-size: 14px; margin: 0; }
+  .b-caja { border-radius: 16px; padding: 22px; background: #fff; border: 1px solid #e6eaf2; display: flex; flex-direction: column; gap: 4px; }
+  .b-caja strong { font-size: 26px; color: var(--oscuro); }
+  .b-caja span { color: var(--suave); font-size: 15px; }
+  .b-landing { grid-area: landing; } .b-negocio { grid-area: negocio; } .b-ajuste { grid-area: ajuste; }
+  @media (max-width: 640px) { .bento { grid-template-columns: 1fr; grid-template-areas: "titular" "landing" "negocio" "ajuste"; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
@@ -78,10 +90,17 @@
   </div>
 </header>
 
-<div class="hero">
-  <h1>Páginas web profesionales para su negocio</h1>
-  <p>Diseñamos páginas de aterrizaje y sitios web a medida para negocios locales, con presupuesto cerrado, plazos definidos y una comunicación clara.</p>
-</div>
+<section class="bento" aria-label="Presentación">
+  <div class="b-titular">
+    <p class="b-etiqueta">Webs para negocios locales</p>
+    <h1>Tu negocio, en internet en pocos días</h1>
+    <p>Páginas rápidas y claras, pensadas para el móvil, con presupuesto cerrado.</p>
+    <a class="boton" href="https://wa.me/34623612658?text=Buenos%20d%C3%ADas%2C%20me%20gustar%C3%ADa%20un%20presupuesto." target="_blank" rel="noopener">Pedir presupuesto por WhatsApp</a>
+  </div>
+  <div class="b-caja b-landing"><strong>1–3 días</strong><span>Landing</span></div>
+  <div class="b-caja b-negocio"><strong>3–7 días</strong><span>Web de negocio</span></div>
+  <div class="b-caja b-ajuste"><strong>Ajuste sin coste</strong><span>Un ajuste pequeño de texto o imagen durante 30 días</span></div>
+</section>
 
 <section id="servicios">
   <h2>Servicios</h2>
