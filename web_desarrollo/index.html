@@ -106,6 +106,29 @@
   .boton::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); }
   .boton:hover::after { left: 125%; transition: left .6s ease; }
   @media (prefers-reduced-motion: reduce) { .progreso { display: none; } .boton::after { display: none; } }
+  /* Acabado profesional: tipografía, espaciado, jerarquía y contraste */
+  :root { --color: #1d4ed8; --oscuro: #0f1b33; --suave: #4b5563; --claro: #f4f7fb; --linea: #e3e8f0; --radio: 14px; }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; }
+  h2 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 14px; }
+  h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--color); margin: 14px auto 0; }
+  section { padding: 76px 24px; }
+  section:nth-of-type(even) { background: var(--claro); max-width: none; }
+  section:nth-of-type(even) > * { max-width: 1000px; margin-left: auto; margin-right: auto; }
+  header { backdrop-filter: saturate(180%) blur(10px); background: rgba(255,255,255,.85); border-bottom: 1px solid var(--linea); }
+  .marca { color: var(--oscuro); letter-spacing: -0.02em; }
+  nav a { font-weight: 500; color: var(--suave); }
+  nav a:hover { color: var(--color); }
+  .tarjeta { border-color: var(--linea); border-radius: var(--radio); background: #fff; box-shadow: 0 1px 2px rgba(15,27,51,.04); }
+  .tarjeta h3 { font-size: 19px; }
+  .tarjeta p { line-height: 1.6; }
+  .b-titular { background: linear-gradient(135deg, #eef3ff, #f8fafc); border: 1px solid var(--linea); }
+  .boton { box-shadow: 0 6px 16px rgba(29,78,216,.28); border-radius: 10px; }
+  .confianza { max-width: 1000px; margin: 18px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; color: var(--suave); font-size: 14px; font-weight: 500; }
+  .confianza span::before { content: "—"; margin-right: 8px; color: var(--color); }
+  .contacto { background: radial-gradient(1200px 400px at 50% -10%, #1e3a8a, var(--oscuro)); }
+  footer { border-top: 1px solid var(--linea); }
+  :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -137,6 +160,9 @@
   <div class="b-caja b-ajuste"><strong>Ajuste sin coste</strong><span>Un ajuste pequeño de texto o imagen durante 30 días</span></div>
 </section>
 
+<div class="confianza" aria-label="Por qué elegirnos">
+  <span>Presupuesto cerrado</span><span>Plazos definidos</span><span>Pensada para el móvil</span><span>Ajuste sin coste 30 días</span>
+</div>
 <section id="proceso">
   <h2>Cómo trabajamos en 3 pasos</h2>
   <div class="rejilla">
