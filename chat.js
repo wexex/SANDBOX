@@ -122,7 +122,7 @@ onAuthStateChanged(auth, user => {
 
   const q = query(collection(db, "chats", user.uid, "mensajes"), orderBy("creado"), limitToLast(100));
   parar = onSnapshot(q, snap => {
-    $("lista").replaceChildren(bienvenida, ...snap.docs.map(d => {
+    $("lista").replaceChildren(bienvenida, ...snap.docs.filter(d => !d.data().retirado).map(d => {
       const p = document.createElement("p");
       p.className = d.data().autor === "wexex" ? "wexex" : "cliente";
       p.textContent = d.data().texto;
