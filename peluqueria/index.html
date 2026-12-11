@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peluquería · Demo</title>
 <style>
-  :root { --color:#2563eb; --oscuro:#14213d; --suave:#5b6578; --claro:#f3f6fc; }
+  :root { --color:#b45309; --oscuro:#1f2937; --suave:#6b7280; --claro:#fdf6ec; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,"Segoe UI",Roboto,sans-serif; color:var(--oscuro); line-height:1.55; }
   header { background:#fff; border-bottom:1px solid #e6eaf2; position:sticky; top:0; }
@@ -25,6 +25,9 @@
   .horario { max-width:520px; margin:auto; }
   .horario div { display:flex; justify-content:space-between; border-bottom:1px solid #e6eaf2; padding:10px 0; }
   .aviso { text-align:center; color:var(--suave); font-size:14px; margin-top:14px; }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .foto { border-radius:16px; overflow:hidden; background:#efe6d8 center/cover no-repeat; min-height:220px; position:relative; }
+  .foto span { position:absolute; left:12px; bottom:12px; background:rgba(255,255,255,.92); padding:6px 12px; border-radius:999px; font-size:14px; font-weight:700; }
   footer { text-align:center; color:var(--suave); font-size:14px; padding:30px 24px; border-top:1px solid #e6eaf2; }
 </style>
 </head>
@@ -50,6 +53,16 @@
     <div class="tarjeta"><h3>Peinado especial</h3><p>Para bodas, eventos o una ocasión especial.</p><div class="precio">a consultar</div></div>
   </div>
   <p class="aviso">Precios orientativos. El importe final se confirma al reservar.</p>
+</section>
+
+<section>
+  <h2>Trabajos</h2>
+  <div class="fotos">
+    <div class="foto" style="background-image:url(img/corte-hombre.jpg)"><span>Corte de hombre</span></div>
+    <div class="foto" style="background-image:url(img/corte-mujer.jpg)"><span>Corte de mujer</span></div>
+    <div class="foto" style="background-image:url(img/color-mujer.jpg)"><span>Color</span></div>
+    <div class="foto" style="background-image:url(img/peinado-especial.jpg)"><span>Peinados especiales</span></div>
+  </div>
 </section>
 
 <section>
