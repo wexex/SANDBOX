@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peluquería · Demo</title>
+<style>
+  :root { --color:#2563eb; --oscuro:#14213d; --suave:#5b6578; --claro:#f3f6fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,"Segoe UI",Roboto,sans-serif; color:var(--oscuro); line-height:1.55; }
+  header { background:#fff; border-bottom:1px solid #e6eaf2; position:sticky; top:0; }
+  .barra { max-width:1000px; margin:auto; padding:14px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .marca { font-weight:800; color:var(--color); }
+  .hero { text-align:center; padding:70px 24px; background:linear-gradient(180deg,var(--claro),#fff); }
+  .hero h1 { font-size:clamp(28px,5vw,44px); margin:0 0 12px; }
+  .hero p { color:var(--suave); font-size:18px; max-width:600px; margin:0 auto 24px; }
+  .boton { display:inline-block; background:var(--color); color:#fff; padding:14px 26px; border-radius:10px; text-decoration:none; font-weight:700; }
+  section { max-width:1000px; margin:auto; padding:56px 24px; }
+  h2 { font-size:28px; margin:0 0 22px; text-align:center; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .tarjeta { border:1px solid #e6eaf2; border-radius:16px; padding:24px; background:#fff; }
+  .tarjeta h3 { margin:0 0 6px; }
+  .precio { font-size:22px; font-weight:800; color:var(--color); margin:8px 0; }
+  .horario { max-width:520px; margin:auto; }
+  .horario div { display:flex; justify-content:space-between; border-bottom:1px solid #e6eaf2; padding:10px 0; }
+  .aviso { text-align:center; color:var(--suave); font-size:14px; margin-top:14px; }
+  footer { text-align:center; color:var(--suave); font-size:14px; padding:30px 24px; border-top:1px solid #e6eaf2; }
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <span class="marca">Peluquería · Demo</span>
+    <a class="boton" style="padding:8px 14px;font-size:14px" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20cita." target="_blank" rel="noopener">Reservar</a>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Tu corte, con cita previa</h1>
+  <p>Corte, color y peinados en un ambiente tranquilo. Reserva en un momento por WhatsApp.</p>
+  <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20cita." target="_blank" rel="noopener">Reservar por WhatsApp</a>
+</div>
+
+<section>
+  <h2>Servicios</h2>
+  <div class="rejilla">
+    <div class="tarjeta"><h3>Corte</h3><p>Corte a tu medida, con lavado y peinado.</p><div class="precio">desde 20 €</div></div>
+    <div class="tarjeta"><h3>Corte y color</h3><p>Corte y coloración, con asesoramiento.</p><div class="precio">desde 40 €</div></div>
+    <div class="tarjeta"><h3>Peinado especial</h3><p>Para bodas, eventos o una ocasión especial.</p><div class="precio">a consultar</div></div>
+  </div>
+  <p class="aviso">Precios orientativos. El importe final se confirma al reservar.</p>
+</section>
+
+<section>
+  <h2>Horario</h2>
+  <div class="horario">
+    <div><span>Lunes a viernes</span><span>10:00 – 14:00 y 16:00 – 20:00</span></div>
+    <div><span>Sábado</span><span>10:00 – 14:00</span></div>
+    <div><span>Domingo</span><span>Cerrado</span></div>
+  </div>
+</section>
+
+<footer>Demo de peluquería · Datos de contacto de prueba</footer>
+</body>
+</html>
