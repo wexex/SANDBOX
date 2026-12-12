@@ -58,6 +58,8 @@
   .plato.agotado footer b { color:var(--almagra); }
   .boton.wa { background:var(--oliva); color:#fff; }
   #donde .boton { margin:0 8px 8px 0; }
+  #b-cuenta span { display:inline-block; max-width:170px; overflow:hidden; text-overflow:ellipsis; vertical-align:bottom; }
+  .sellos[hidden] { display:none; }
   .vacio { grid-column:1/-1; color:var(--suave); }
   .nota { font-size:13px; color:var(--suave); }
   .dos { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
@@ -129,13 +131,13 @@
         <p class="nota">Al entrar, Google nos facilita tu nombre, correo y foto para identificarte. En el cartón solo guardamos tu nombre de pila y tus sellos. <a href="privacidad.html">Privacidad</a></p>
       </div>
       <div id="con-sesion" hidden>
-        <p class="nota" id="correo"></p>
-        <p>Tu código: <b class="codigo" id="codigo"></b><br><span class="nota">Enséñalo al recoger para que te sellen.</span></p>
+        <p><b id="correo"></b></p>
+        <p id="datos-cliente">Tu código: <b class="codigo" id="codigo"></b><br><span class="nota">Enséñalo al recoger para que te sellen.</span></p>
         <button type="button" class="chip" id="b-salir">Cerrar sesión</button>
         <button type="button" class="chip" id="b-borrar">Borrar mi cartón</button>
       </div>
       <p class="nota" id="cuenta-error" role="alert"></p>
-      <p id="ir-panel" hidden><a class="boton" href="admin.html">Ir al panel del local</a></p>
+      <div id="ir-panel" hidden><p>Has entrado como dueño del local. El cartón de sellos es para clientes.</p><p><a class="boton" href="admin.html">Ir al panel del local</a></p></div>
     </div>
   </div>
 </section>

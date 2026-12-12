@@ -41,11 +41,15 @@ onAuthStateChanged(auth, async u => {
   $("sin-sesion").hidden = !!u;
   $("con-sesion").hidden = !u;
   $("ir-panel").hidden = !esDueno(u);
-  $("correo").textContent = u ? "Has entrado como " + u.email : "";
+  $("correo").textContent = u ? "Cuenta: " + u.email : "";
+  // El dueño no tiene cartón: se le indica y se le manda a su panel.
+  const dueno = esDueno(u);
+  for (const id of ["sellos", "sellos-texto", "datos-cliente", "b-borrar"]) $(id).hidden = dueno;
   $("cuenta-error").textContent = "";
-  $("b-cuenta").querySelector("span").textContent = u ? (u.displayName || "Mi cartón").split(" ")[0] : "Entrar";
+  $("b-cuenta").querySelector("span").textContent = u ? (esDueno(u) ? "Local: " : "") + u.email.split("@")[0] : "Entrar";
+  $("b-cuenta").title = u ? u.email : "";
   const b = $("b-borrar"); delete b.dataset.seguro; b.textContent = "Borrar mi cartón";
-  if (!u) return carton(0, 0);
+  if (!u || dueno) return carton(0, 0);
   const codigo = u.uid.slice(0, 6).toUpperCase();
   $("codigo").textContent = codigo;
   try {
