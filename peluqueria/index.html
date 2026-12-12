@@ -60,6 +60,9 @@
   .horario { max-width:560px; }
   .horario div { display:flex; justify-content:space-between; border-bottom:1px dashed #33333c; padding:12px 0; }
   .horario span:last-child { color:var(--acento2); font-weight:700; }
+  .donde { display:flex; flex-wrap:wrap; gap:18px 32px; align-items:center; justify-content:space-between; max-width:560px; }
+  .donde address { font-style:normal; font-size:20px; font-weight:800; }
+  .donde address span { display:block; color:var(--suave); font-size:16px; font-weight:400; }
   .visor { position:fixed; inset:0; background:rgba(5,5,7,.92); display:flex; align-items:center; justify-content:center; padding:20px; z-index:20; cursor:zoom-out; }
   .visor[hidden] { display:none; }
   .visor figure { margin:0; max-width:min(540px,100%); }
@@ -78,6 +81,7 @@
     .collage .c1, .collage .c2, .collage .c3 { position:relative; width:100%; left:auto; right:auto; top:auto; }
     .collage .c2 { grid-column:1 / -1; order:-1; height:380px; border-radius:20px 20px 140px 140px; }
     .collage .c1, .collage .c3 { height:250px; border-radius:100px 100px 20px 20px; }
+    footer { padding-left:84px; padding-right:84px; }
     .collage .sello { right:6px; top:-6px; width:84px; height:84px; font-size:12px; }
     .galeria { grid-template-columns:repeat(2,1fr); gap:12px; }
     .peinado:nth-child(n) { margin-top:0; }
@@ -158,6 +162,16 @@
     <div><span>Sábado</span><span>10:00 – 14:00</span></div>
     <div><span>Domingo</span><span>Cerrado</span></div>
   </div>
+</section>
+
+<section id="donde">
+  <h2>Dónde <em>estamos</em></h2>
+  <p class="sub">Pásate cuando quieras.</p>
+  <div class="donde">
+    <address>Calle de Ejemplo, 12<span>00000 Tu ciudad</span></address>
+    <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+de+Ejemplo+12" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <p class="aviso">Dirección de prueba.</p>
 </section>
 
 <div class="visor" id="visor" hidden role="dialog" aria-label="Foto ampliada"><figure><img alt=""><figcaption></figcaption></figure></div>
