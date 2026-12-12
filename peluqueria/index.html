@@ -74,7 +74,11 @@
   footer { text-align:center; color:var(--suave); font-size:14px; padding:30px 24px 90px; border-top:1px solid #26262d; }
   @media (max-width:860px) {
     .hero { grid-template-columns:1fr; padding-top:34px; }
-    .collage { height:360px; }
+    .collage { height:auto; display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:14px 4px 0; }
+    .collage .c1, .collage .c2, .collage .c3 { position:relative; width:100%; left:auto; right:auto; top:auto; }
+    .collage .c2 { grid-column:1 / -1; order:-1; height:380px; border-radius:20px 20px 140px 140px; }
+    .collage .c1, .collage .c3 { height:250px; border-radius:100px 100px 20px 20px; }
+    .collage .sello { right:6px; top:-6px; width:84px; height:84px; font-size:12px; }
     .galeria { grid-template-columns:repeat(2,1fr); gap:12px; }
     .peinado:nth-child(n) { margin-top:0; }
     .peinado:nth-child(4n+2), .peinado:nth-child(4n+4) { margin-top:18px; }
