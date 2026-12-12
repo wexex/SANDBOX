@@ -49,11 +49,10 @@
   .textos { flex:1 1 240px; display:grid; gap:8px; }
   .fila label.campo { display:block; }
   .campo input { width:100%; }
-  .venta { display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
+  .venta { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
   .fila label.cifra { display:block; }
   .cifra input { display:block; width:120px !important; }
   .cifra input.antes:not(:placeholder-shown) { text-decoration:line-through; color:var(--suave); }
-  .fila label.agotado { padding-bottom:9px; }
   .aviso { color:var(--almagra); font-weight:700; margin:0; }
   .fila img.mini { width:96px; height:96px; object-fit:cover; border-radius:12px; flex:none; }
 </style>
