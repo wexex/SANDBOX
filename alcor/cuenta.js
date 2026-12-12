@@ -26,9 +26,9 @@ const premios = (s, c) => Math.max(Math.floor(s / SELLOS_POR_PREMIO) - c, 0);
 function carton(sellos, canjes) {
   const libres = premios(sellos, canjes);
   const enCarton = sellos && sellos % SELLOS_POR_PREMIO === 0 && libres ? SELLOS_POR_PREMIO : sellos % SELLOS_POR_PREMIO;
-  $("sellos").innerHTML = Array.from({ length: SELLOS_POR_PREMIO }, (_, i) => `<span class="${i < enCarton ? "lleno" : ""}">${i < enCarton ? "⭐" : i + 1}</span>`).join("");
+  $("sellos").innerHTML = Array.from({ length: SELLOS_POR_PREMIO }, (_, i) => `<span class="${i < enCarton ? "lleno" : ""}">${i < enCarton ? "✓" : i + 1}</span>`).join("");
   $("sellos-texto").textContent = libres
-    ? `🎉 Tienes ${libres} plato${libres > 1 ? "s" : ""} gratis. Enseña tu código al pedirlo.`
+    ? `¡Enhorabuena! Tienes ${libres} plato${libres > 1 ? "s" : ""} gratis. Enseña tu código al pedirlo.`
     : `Llevas ${sellos} sello${sellos === 1 ? "" : "s"} en ${mes}. Te faltan ${SELLOS_POR_PREMIO - enCarton} para un plato gratis.`;
 }
 carton(0, 0);
@@ -56,7 +56,7 @@ onAuthStateChanged(auth, async u => {
   $("con-sesion").hidden = !u;
   $("sellar").hidden = !(u && u.email === NEGOCIO && u.emailVerified);
   $("cuenta-error").textContent = "";
-  $("b-cuenta").textContent = u ? "👤 " + (u.displayName || "Mi cartón").split(" ")[0] : "👤 Entrar";
+  $("b-cuenta").querySelector("span").textContent = u ? (u.displayName || "Mi cartón").split(" ")[0] : "Entrar";
   const b = $("b-borrar"); delete b.dataset.seguro; b.textContent = "Borrar mi cartón";
   if (!u) return carton(0, 0);
   const codigo = u.uid.slice(0, 6).toUpperCase();

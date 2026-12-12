@@ -66,7 +66,7 @@ document.body.insertAdjacentHTML("beforeend", `<dialog id="acceso">
 </dialog>
 <aside id="chat" hidden aria-label="Chat">
 <header><span>Wexex Webs</span><button id="x" aria-label="Cerrar el chat">×</button></header>
-<div id="lista"><p id="bienvenida" class="wexex">👋 ¡Hola! Soy Wexex Webs, cuénteme qué web necesita.
+<div id="lista"><p id="bienvenida" class="wexex">¡Hola! Soy Wexex Webs, cuénteme qué web necesita.
 
 • Trato respetuoso; sin insultos ni spam.
 • Chat para consultas sobre webs y servicios.
