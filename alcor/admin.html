@@ -52,8 +52,7 @@
   .venta { display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
   .fila label.cifra { display:block; }
   .cifra input { display:block; width:120px !important; }
-  .cifra input.antes { text-decoration:line-through; color:var(--suave); }
-  .cifra input.antes::placeholder { text-decoration:none; }
+  .cifra input.antes:not(:placeholder-shown) { text-decoration:line-through; color:var(--suave); }
   .fila label.agotado { padding-bottom:9px; }
   .aviso { color:var(--almagra); font-weight:700; margin:0; }
   .fila img.mini { width:96px; height:96px; object-fit:cover; border-radius:12px; flex:none; }
