@@ -72,6 +72,7 @@
   .sabores { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
   .sabores h3 { margin:0 0 6px; color:var(--almagra); }
   .sabores p { margin:0; }
+  .oferta.agotado { opacity:.55; }
   .vacio { grid-column:1/-1; color:var(--suave); }
   .nota { font-size:13px; color:var(--suave); }
   .dos { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
@@ -197,20 +198,24 @@
 
 <div class="visor" id="visor" hidden role="dialog" aria-label="Foto ampliada"><figure><img alt=""><figcaption></figcaption></figure></div>
 
-<script src="platos.js"></script>
+<script src="platos.js?v=2"></script>
 <script>
-const OFERTAS = {
-  'of-domingo':['menudo','Domingo de menudo','2 cazuelas de menudo y 2 gazpachos',19.9,23],
-  'of-tapeo':['pringa','Tapeo para dos','Pringá, croquetas y 2 gazpachos',15.5,18],
-  'of-merienda':['pechugones','Merienda visueña','Pechugones y piececitas',9.5,11]
-};
 const eur = n => n.toFixed(2).replace('.', ',') + ' €';
 const $ = id => document.getElementById(id);
 const nombre = id => PLATOS[id][1];
 let categoria = 'Todo';
 
-$('ofertas-lista').innerHTML = Object.entries(OFERTAS).map(([id, [foto, t, d, p, antes]]) =>
-  `<article class="oferta"><img src="img/${foto}.jpg" alt="" loading="lazy"><div><h3>${t}</h3><p>${d}</p><div class="precio"><s>${eur(antes)}</s>${eur(p)}</div></div></article>`).join('');
+// Nombres, descripciones y fotos puede cambiarlos el local: siempre se insertan escapados.
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fotoDe = (cambio, id) => /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(cambio.foto || '') ? cambio.foto : `img/${id}.jpg`;
+function ofertas(cambios) {
+  $('ofertas-lista').innerHTML = Object.entries(OFERTAS).map(([id, [plato, t, d, base, antes]]) => {
+    const c = cambios[id] || {}, p = typeof c.precio === 'number' ? c.precio : base;
+    const foto = c.foto ? fotoDe(c, plato) : `img/${plato}.jpg`;
+    return `<article class="oferta${c.agotado ? ' agotado' : ''}"><img src="${foto}" alt="" loading="lazy"><div><h3>${esc(c.nombre || t)}</h3><p>${esc(c.descripcion || d)}</p><div class="precio">${antes > p ? `<s>${eur(antes)}</s>` : ''}${eur(p)}${c.agotado ? ' <b>Agotado hoy</b>' : ''}</div></div></article>`;
+  }).join('');
+}
+ofertas({});
 
 ['Todo', ...new Set(Object.values(PLATOS).map(p => p[0]))].forEach(c => {
   const b = document.createElement('button');
@@ -227,7 +232,7 @@ function carta() {
   const lista = Object.entries(PLATOS).filter(([, [c, n, d, , al]]) =>
     (categoria === 'Todo' || c === categoria) && sinTildes(n + ' ' + d).includes(q) && !al.some(a => fuera.includes(a)));
   $('carta-lista').innerHTML = lista.map(([id, [, n, d, p, al]]) =>
-    `<article class="plato${PLATOS[id].agotado ? ' agotado' : ''}"><button type="button" class="foto" data-ver="${id}" aria-label="Ver ${n}"><img src="img/${id}.jpg" alt="${n}" loading="lazy"></button><div><h3>${n}</h3><p>${d}</p><small>${al.length ? 'Contiene: ' + al.join(', ') : 'Sin alérgenos declarados'}</small><footer><span class="precio">${eur(p)}</span>${PLATOS[id].agotado ? '<b>Agotado hoy</b>' : ''}</footer></div></article>`).join('')
+    `<article class="plato${PLATOS[id].agotado ? ' agotado' : ''}"><button type="button" class="foto" data-ver="${id}" aria-label="Ver ${esc(n)}"><img src="${PLATOS[id].foto || `img/${id}.jpg`}" alt="${esc(n)}" loading="lazy"></button><div><h3>${esc(n)}</h3><p>${esc(d)}</p><small>${al.length ? 'Contiene: ' + al.join(', ') : 'Sin alérgenos declarados'}</small><footer><span class="precio">${eur(p)}</span>${PLATOS[id].agotado ? '<b>Agotado hoy</b>' : ''}</footer></div></article>`).join('')
     || '<p class="vacio">No hay platos con esos filtros.</p>';
 }
 $('buscar').oninput = carta;
@@ -237,7 +242,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-ver]');
   if (!b) return;
   const ver = b.dataset.ver, img = $('visor').querySelector('img');
-  img.src = `img/${ver}.jpg`; img.alt = nombre(ver);
+  img.src = PLATOS[ver].foto || `img/${ver}.jpg`; img.alt = nombre(ver);
   $('visor').querySelector('figcaption').textContent = nombre(ver);
   $('visor').hidden = false;
 });
@@ -251,11 +256,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') $('visor').h
 })();
 window.aplicarCarta = cambios => {
   for (const [id, p] of Object.entries(PLATOS)) {
-    if (p.base === undefined) p.base = p[3];
+    if (p.base === undefined) { p.base = p[3]; p.nombreBase = p[1]; p.descBase = p[2]; }
     const c = cambios[id] || {};
+    p[1] = c.nombre || p.nombreBase;
+    p[2] = c.descripcion || p.descBase;
     p[3] = typeof c.precio === 'number' ? c.precio : p.base;
+    p.foto = c.foto ? fotoDe(c, id) : '';
     p.agotado = !!c.agotado;
   }
+  ofertas(cambios);
   carta();
 };
 carta();

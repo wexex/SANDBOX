@@ -12,3 +12,10 @@ const PLATOS = {
   piececitas:['Dulces','Piececitas','Pastas de almendra, bandeja pequeña',5,['frutos secos','huevo']],
   torrija:['Dulces','Torrija con helado','Caramelizada, con vainilla',5,['gluten','lácteos','huevo']]
 };
+
+// Menús: id: [plato de la foto, nombre, descripción, precio, precio anterior]
+const OFERTAS = {
+  'of-domingo':['menudo','Domingo de menudo','2 cazuelas de menudo y 2 gazpachos',19.9,23],
+  'of-tapeo':['pringa','Tapeo para dos','Pringá, croquetas y 2 gazpachos',15.5,18],
+  'of-merienda':['pechugones','Merienda visueña','Pechugones y piececitas',9.5,11]
+};

@@ -42,31 +42,101 @@ function pintarClientes() {
   if (!lista.length) $("clientes").append(nodo("p", clientes.length ? "Nadie coincide." : "Todavía no hay clientes con cartón."));
 }
 
+// Menús (ofertas) y platos, cada uno con su categoría.
+const articulos = () => [
+  ...Object.entries(OFERTAS).map(([id, [plato, nombre, desc, precio]]) => ({ id, categoria: "Menús", nombre, desc, precio, original: `img/${plato}.jpg` })),
+  ...Object.entries(PLATOS).map(([id, [categoria, nombre, desc, precio]]) => ({ id, categoria, nombre, desc, precio, original: `img/${id}.jpg` }))
+];
+const MAX_FOTO = 60000, MAX_CARTA = 950000; // Firestore admite 1 MB por documento
+
+// Reduce la foto elegida hasta que quepa en la carta (no hace falta almacén de ficheros).
+async function reducir(fichero) {
+  const bmp = await createImageBitmap(fichero);
+  for (let lado = 700; lado >= 250; lado -= 90) {
+    const k = Math.min(1, lado / Math.max(bmp.width, bmp.height));
+    const lienzo = Object.assign(document.createElement("canvas"), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+    const g = lienzo.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, lienzo.width, lienzo.height);
+    g.drawImage(bmp, 0, 0, lienzo.width, lienzo.height);
+    for (const calidad of [0.8, 0.65, 0.5]) {
+      const url = lienzo.toDataURL("image/jpeg", calidad);
+      if (url.length <= MAX_FOTO) return url;
+    }
+  }
+  throw new Error("foto demasiado grande");
+}
+
+const sinGuardar = () => { $("guardado").textContent = "Hay cambios sin guardar."; };
+
+function filaDe(a, c) {
+  const fila = nodo("div", "", "fila");
+  fila.dataset.id = a.id;
+  fila.foto = c.foto || "";
+  const mini = Object.assign(nodo("img", "", "mini"), { alt: "", loading: "lazy", src: fila.foto || a.original });
+  const fichero = Object.assign(nodo("input"), { type: "file", accept: "image/*", hidden: true });
+  const subir = Object.assign(nodo("button", "Subir imagen", "claro"), { type: "button" });
+  const quitar = Object.assign(nodo("button", "Usar la original", "enlace"), { type: "button", hidden: !fila.foto });
+  const poner = url => { fila.foto = url; mini.src = url || a.original; quitar.hidden = !url; sinGuardar(); };
+  subir.onclick = () => fichero.click();
+  quitar.onclick = () => poner("");
+  fichero.onchange = async () => {
+    const f = fichero.files[0];
+    fichero.value = "";
+    if (!f) return;
+    try { poner(await reducir(f)); }
+    catch (_) { $("guardado").textContent = "No se pudo leer esa imagen. Prueba con otra (JPG o PNG)."; }
+  };
+  const foto = nodo("div", "", "foto-col");
+  foto.append(mini, subir, quitar, fichero);
+
+  const campo = (rotulo, clase, valor, max) => {
+    const e = nodo("label", "", "campo"), i = Object.assign(nodo("input", "", clase), { type: "text", value: valor, maxLength: max });
+    e.append(nodo("small", rotulo), i);
+    return e;
+  };
+  const textos = nodo("div", "", "textos");
+  textos.append(campo("Título", "nombre", c.nombre || a.nombre, 60), campo("Descripción", "descripcion", c.descripcion || a.desc, 140));
+
+  const precio = Object.assign(nodo("input", "", "precio"), { type: "number", min: "0", step: "0.1", value: typeof c.precio === "number" ? c.precio : a.precio });
+  precio.setAttribute("aria-label", "Precio de " + a.nombre);
+  const agotado = Object.assign(nodo("input"), { type: "checkbox", checked: !!c.agotado });
+  const etiqueta = nodo("label", "", "agotado");
+  etiqueta.append(agotado, "Agotado");
+  const venta = nodo("div", "", "venta");
+  venta.append(precio, "€", etiqueta);
+
+  fila.append(foto, textos, venta);
+  return fila;
+}
+
 function pintarCarta(cambios) {
-  $("carta").replaceChildren(...Object.entries(PLATOS).map(([id, [categoria, nombre, , base]]) => {
-    const c = cambios[id] || {}, fila = nodo("div", "", "fila"), datos = nodo("span", nombre);
-    datos.append(nodo("small", categoria));
-    const precio = Object.assign(nodo("input"), { type: "number", min: "0", step: "0.1", value: typeof c.precio === "number" ? c.precio : base });
-    precio.setAttribute("aria-label", "Precio de " + nombre);
-    const agotado = Object.assign(nodo("input"), { type: "checkbox", checked: !!c.agotado });
-    const etiqueta = nodo("label");
-    etiqueta.append(agotado, "Agotado");
-    fila.dataset.id = id;
-    const mini = Object.assign(document.createElement("img"), { src: `img/${id}.jpg`, alt: "", loading: "lazy", className: "mini" });
-    fila.append(mini, datos, precio, "€", etiqueta);
-    return fila;
-  }));
+  const grupos = new Map();
+  for (const a of articulos()) {
+    if (!grupos.has(a.categoria)) grupos.set(a.categoria, []);
+    grupos.get(a.categoria).push(filaDe(a, cambios[a.id] || {}));
+  }
+  $("carta").replaceChildren(...[...grupos].flatMap(([categoria, filas]) => [nodo("h3", categoria), ...filas]));
+  $("carta").oninput = sinGuardar;
 }
 
 $("guardar").onclick = async () => {
-  const platos = {};
-  for (const fila of $("carta").children) {
-    const precio = parseFloat(fila.querySelector("[type=number]").value);
-    if (!(precio >= 0)) { $("guardado").textContent = "Revisa los precios: hay uno vacío o negativo."; return; }
-    platos[fila.dataset.id] = { precio, agotado: fila.querySelector("[type=checkbox]").checked };
+  const platos = {}, base = new Map(articulos().map(a => [a.id, a]));
+  for (const fila of $("carta").querySelectorAll(".fila")) {
+    const a = base.get(fila.dataset.id);
+    const precio = parseFloat(fila.querySelector(".precio").value);
+    const nombre = fila.querySelector(".nombre").value.trim(), descripcion = fila.querySelector(".descripcion").value.trim();
+    if (!(precio >= 0)) { $("guardado").textContent = `Revisa el precio de ${a.nombre}: está vacío o es negativo.`; return; }
+    if (!nombre) { $("guardado").textContent = `Falta el título de ${a.nombre}.`; return; }
+    const cambio = platos[a.id] = { precio, agotado: fila.querySelector("[type=checkbox]").checked };
+    // Solo se guarda lo que cambia respecto a la carta original.
+    if (nombre !== a.nombre) cambio.nombre = nombre;
+    if (descripcion && descripcion !== a.desc) cambio.descripcion = descripcion;
+    if (fila.foto) cambio.foto = fila.foto;
   }
+  if (JSON.stringify(platos).length > MAX_CARTA) { $("guardado").textContent = "Hay demasiadas fotos subidas: vuelve alguna a la original."; return; }
+  $("guardado").textContent = "Guardando…";
   try { await setDoc(cartaDoc, { platos, actualizado: serverTimestamp() }); $("guardado").textContent = "Guardado."; }
-  catch (e) { fallo(e); }
+  catch (e) { $("guardado").textContent = ""; fallo(e); }
 };
 
 const acceder = () => { $("aviso").textContent = ""; entrar().catch(fallo); };

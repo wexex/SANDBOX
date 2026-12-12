@@ -39,8 +39,16 @@
   .fila small { display:block; color:var(--suave); }
   .fila input[type=number] { width:100px; }
   .fila label { display:flex; gap:6px; align-items:center; }
+  #carta h3 { margin:18px 0 0; font:900 19px Georgia,serif; color:var(--almagra); border-bottom:3px solid var(--albero); padding-bottom:4px; }
+  .foto-col { display:flex; flex-direction:column; align-items:center; gap:6px; width:128px; }
+  .foto-col button { font-size:12px; padding:5px 10px; }
+  .foto-col button.enlace { background:none; color:var(--suave); text-decoration:underline; padding:0; }
+  .textos { flex:1 1 240px; display:grid; gap:8px; }
+  .fila label.campo { display:block; }
+  .campo input { width:100%; }
+  .venta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   .aviso { color:var(--almagra); font-weight:700; margin:0; }
-  .fila img.mini { width:64px; height:64px; object-fit:cover; border-radius:12px; flex:none; }
+  .fila img.mini { width:96px; height:96px; object-fit:cover; border-radius:12px; flex:none; }
 </style>
 </head>
 <body>
@@ -80,14 +88,14 @@
       </section>
       <section class="caja">
         <h2>Carta</h2>
-        <p>Cambia precios o marca lo agotado y pulsa Guardar. Los clientes lo ven al momento.</p>
+        <p>Cambia fotos, títulos, descripciones y precios, marca lo agotado y pulsa Guardar. Los clientes lo ven al momento.</p>
         <div id="carta"></div>
         <p><button type="button" id="guardar">Guardar carta</button> <span id="guardado"></span></p>
       </section>
     </main>
   </div>
 </main>
-<script src="platos.js"></script>
-<script type="module" src="admin.js?v=3"></script>
+<script src="platos.js?v=2"></script>
+<script type="module" src="admin.js?v=4"></script>
 </body>
 </html>
