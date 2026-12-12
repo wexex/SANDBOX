@@ -68,8 +68,30 @@ $("guardar").onclick = async () => {
   catch (e) { fallo(e); }
 };
 
-$("entrar").onclick = () => { $("aviso").textContent = ""; entrar().catch(fallo); };
-$("salir").onclick = () => signOut(auth);
+const acceder = () => { $("aviso").textContent = ""; entrar().catch(fallo); };
+const menu = abrir => { $("menu").hidden = !abrir; $("foto").setAttribute("aria-expanded", abrir); };
+// Sin sesión, el círculo rojo abre Google; con sesión, abre el menú.
+$("foto").onclick = () => auth.currentUser ? menu($("menu").hidden) : acceder();
+document.addEventListener("click", e => { if (!e.target.closest(".cuenta")) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+$("cambiar").onclick = () => { menu(false); acceder(); };
+$("salir").onclick = () => { menu(false); signOut(auth); };
+
+function pintarFoto(u) {
+  const b = $("foto");
+  b.classList.toggle("sin-sesion", !u);
+  b.title = u ? "Sesión iniciada: " + u.email : "Sin sesión · pulsa para entrar con Google";
+  b.setAttribute("aria-label", u ? "Menú de la cuenta " + u.email : "Sin sesión: entrar con Google");
+  const inicial = u ? u.email[0].toUpperCase() : "";
+  b.textContent = inicial;
+  if (u && u.photoURL) {
+    const img = Object.assign(document.createElement("img"), { alt: "", referrerPolicy: "no-referrer" });
+    img.onerror = () => { b.textContent = inicial; };
+    img.src = u.photoURL;
+    b.replaceChildren(img);
+  }
+  if (!u) menu(false);
+}
 $("codigo").oninput = pintarClientes;
 $("recargar").onclick = () => cargarClientes().catch(fallo);
 
@@ -77,7 +99,8 @@ onAuthStateChanged(auth, u => {
   const dueno = esDueno(u);
   $("puerta").hidden = dueno;
   $("panel").hidden = !dueno;
-  $("salir").hidden = !u;
+  pintarFoto(u);
+  $("pista").hidden = !!u;
   $("aviso").textContent = "";
   $("correo").textContent = u ? u.email : "";
   $("quien").textContent = u && !dueno ? `Has entrado como ${u.email}, que no es la cuenta del local.` : "Solo para la cuenta del local.";

@@ -17,7 +17,15 @@
   header { background:var(--tinta); color:#fff; padding:14px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
   header b { font:900 22px Georgia,serif; }
   header a { color:var(--albero); font-weight:700; }
-  header button { background:var(--albero); color:var(--tinta); }
+  .derecha { display:flex; align-items:center; gap:14px; }
+  .cuenta { position:relative; }
+  #foto { display:flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; border-radius:50%; overflow:hidden; border:2px solid var(--albero); background:var(--albero); color:var(--tinta); }
+  #foto.sin-sesion { background:#e53935; border-color:#ff8a80; }
+  #foto img { width:100%; height:100%; object-fit:cover; }
+  #menu { position:absolute; right:0; top:calc(100% + 8px); z-index:20; width:250px; background:#fff; color:var(--tinta); border:2px solid var(--tinta); border-radius:14px; box-shadow:0 10px 28px rgba(52,23,15,.22); padding:6px; }
+  #menu p { margin:0; padding:8px 12px; font-size:13px; color:var(--suave); border-bottom:1px solid #eee; overflow-wrap:anywhere; }
+  #menu button { display:block; width:100%; text-align:left; background:none; color:var(--tinta); border-radius:9px; padding:11px 12px; }
+  #menu button:hover { background:var(--cal); }
   main { max-width:900px; margin:auto; padding:20px; display:grid; gap:18px; }
   .caja { background:#fff; border-radius:20px; padding:20px; }
   h2 { font:900 24px Georgia,serif; color:var(--almagra); margin:0 0 12px; }
@@ -37,13 +45,23 @@
 <body>
 <header>
   <b>Panel del local</b>
-  <span><span id="correo"></span> <a href="./">Ver la web</a> <button type="button" id="salir" hidden>Cerrar sesión</button></span>
+  <span class="derecha">
+    <a href="./">Ver la web</a>
+    <span class="cuenta">
+      <button type="button" id="foto" class="sin-sesion" aria-label="Sin sesión: entrar con Google" title="Sin sesión · pulsa para entrar con Google" aria-haspopup="true" aria-expanded="false" aria-controls="menu"></button>
+      <div id="menu" hidden>
+        <p id="correo"></p>
+        <button type="button" id="cambiar">Cambiar de cuenta</button>
+        <button type="button" id="salir">Cerrar sesión</button>
+      </div>
+    </span>
+  </span>
 </header>
 <main>
   <div class="caja" id="puerta">
     <h2>Acceso del dueño</h2>
     <p id="quien">Solo para la cuenta del local.</p>
-    <button type="button" id="entrar">Entrar con Google</button>
+    <p id="pista">Pulsa el círculo rojo de arriba a la derecha para entrar.</p>
   </div>
   <p class="aviso" id="aviso" role="alert"></p>
   <div id="panel" hidden>
@@ -69,6 +87,6 @@
   </div>
 </main>
 <script src="platos.js"></script>
-<script type="module" src="admin.js"></script>
+<script type="module" src="admin.js?v=2"></script>
 </body>
 </html>
