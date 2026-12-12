@@ -1,5 +1,5 @@
 // Cuenta de cliente y cartón de sellos. Los sellos y canjes solo los escribe el negocio (lo imponen las reglas de Firestore).
-import { SELLOS_POR_PREMIO, auth, db, entrar, esDueno, sub, delMes, cartaDoc, mes, premios, mensajeError, signOut, onAuthStateChanged, doc, setDoc, deleteDoc, getDocs, onSnapshot, serverTimestamp } from "./fb.js";
+import { SELLOS_POR_PREMIO, auth, db, entrar, esDueno, sub, delMes, cartaDoc, mes, premios, mensajeError, signOut, deleteUser, onAuthStateChanged, doc, setDoc, deleteDoc, getDocs, onSnapshot, serverTimestamp } from "./fb.js";
 
 const $ = id => document.getElementById(id);
 const tarjeta = uid => doc(db, "alcor_tarjetas", uid);
@@ -31,7 +31,8 @@ $("b-borrar").onclick = async () => {
     parar();
     for (const d of (await getDocs(sub(uid, "sellos"))).docs) await deleteDoc(d.ref);
     await deleteDoc(tarjeta(uid));
-    await signOut(auth);
+    // Borra también la cuenta de acceso; si Google pide volver a entrar, al menos se cierra la sesión.
+    try { await deleteUser(auth.currentUser); } catch (_) { await signOut(auth); }
   } catch (e) { fallo(e); }
 };
 

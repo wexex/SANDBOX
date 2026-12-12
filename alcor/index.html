@@ -56,6 +56,8 @@
   .plato footer { margin-top:auto; padding-top:10px; display:flex; justify-content:space-between; align-items:center; }
   .plato.agotado img { filter:grayscale(1); opacity:.6; }
   .plato.agotado footer b { color:var(--almagra); }
+  .boton.wa { background:var(--oliva); color:#fff; }
+  #donde .boton { margin:0 8px 8px 0; }
   .vacio { grid-column:1/-1; color:var(--suave); }
   .nota { font-size:13px; color:var(--suave); }
   .dos { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
@@ -124,7 +126,7 @@
       <p id="sellos-texto"></p>
       <div id="sin-sesion">
         <button type="button" class="boton" id="b-entrar">Entrar con Google</button>
-        <p class="nota">Guardamos solo tu nombre de pila y tus sellos. Puedes borrarlos cuando quieras.</p>
+        <p class="nota">Al entrar, Google nos facilita tu nombre, correo y foto para identificarte. En el cartón solo guardamos tu nombre de pila y tus sellos. <a href="privacidad.html">Privacidad</a></p>
       </div>
       <div id="con-sesion" hidden>
         <p>Tu código: <b class="codigo" id="codigo"></b><br><span class="nota">Enséñalo al recoger para que te sellen.</span></p>
@@ -142,10 +144,12 @@
     <h2>Dónde estamos</h2>
     <p><b>Calle de Ejemplo, 1 · 41520 El Viso del Alcor (Sevilla)</b><br>Martes a viernes 13:00–16:00 y 20:00–23:30 · Sábado y domingo 13:00–23:30 · Lunes cerrado</p>
     <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=El+Viso+del+Alcor+Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+    <a class="boton" href="tel:+34600000000">Llamar</a>
+    <a class="boton wa" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </section>
 
-<div class="pie">La Alcorería · Demostración de web de pedidos · Sin publicidad · La cuenta es opcional · <a href="admin.html">Acceso del local</a></div>
+<div class="pie">La Alcorería · Demostración · Sin publicidad · La cuenta es opcional · <a href="privacidad.html">Privacidad</a> · <a href="admin.html">Acceso del local</a></div>
 
 <div class="visor" id="visor" hidden role="dialog" aria-label="Foto ampliada"><figure><img alt=""><figcaption></figcaption></figure></div>
 
