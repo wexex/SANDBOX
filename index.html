@@ -46,6 +46,10 @@
   .para img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 12px; }
   .galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
   .para img[src*="peluqueria"], .galeria img[src*="peluqueria"] { object-position: 50% 22%; }
+  .mini { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e6eaf2; border-radius: 12px; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+  .mini:hover, .mini:focus-visible { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15,27,51,.14); }
+  .mini span { display: block; padding: 12px 14px; font-weight: 700; text-align: center; }
+  .galeria .mini img { border-radius: 0; height: auto; }
   .galeria img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; display: block; }
   .incluye { max-width: 720px; margin: 0 auto; padding: 0; list-style: none; display: grid; gap: 10px; }
   .incluye li { background: var(--claro); border-radius: 10px; padding: 12px 16px 12px 44px; position: relative; }
@@ -271,18 +275,9 @@
 <section id="ejemplos">
   <h2>Ejemplos de negocios</h2>
   <div class="galeria">
-    <img src="img/restaurante-2.jpg" alt="Barra de tapas con azulejos sevillanos" loading="lazy">
-    <img src="img/restaurante-3.jpg" alt="Clientes comiendo en un restaurante sevillano" loading="lazy">
-    <img src="img/restaurante-4.jpg" alt="Plato servido en la mesa de un restaurante" loading="lazy">
-    <img src="img/peluqueria-2.jpg" alt="Corte degradado con textura" loading="lazy">
-    <img src="img/peluqueria-3.jpg" alt="Corte bob asimétrico" loading="lazy">
-    <img src="img/peluqueria-4.jpg" alt="Peinado con trenza lateral" loading="lazy">
-    <img src="img/taller-2.jpg" alt="Mecánico revisando un coche con una lámpara" loading="lazy">
-    <img src="img/taller-3.jpg" alt="Recepción de un taller con mostrador" loading="lazy">
-    <img src="img/taller-4.jpg" alt="Herramientas colgadas en la pared de un taller" loading="lazy">
-    <img src="img/tienda-2.jpg" alt="Dependienta atendiendo en una panadería" loading="lazy">
-    <img src="img/tienda-3.jpg" alt="Mostrador con vitrina de bollería y pan" loading="lazy">
-    <img src="img/tienda-4.jpg" alt="Vista general de una panadería-cafetería" loading="lazy">
+    <a class="mini" href="https://wexex.github.io/demo-web-restaurante/" target="_blank" rel="noopener"><img src="img/mini-restaurante.jpeg" alt="Portada de la web: Restaurante" loading="lazy" width="800" height="500"><span>Restaurante →</span></a>
+    <a class="mini" href="https://wexex.github.io/peluqueria-demo/" target="_blank" rel="noopener"><img src="img/mini-peluqueria.jpeg" alt="Portada de la web: Peluquería" loading="lazy" width="800" height="500"><span>Peluquería →</span></a>
+    <a class="mini" href="https://wexex.github.io/web-apps-sheets/" target="_blank" rel="noopener"><img src="img/mini-sheets.jpeg" alt="Portada de la web: Aplicaciones de Google Sheets" loading="lazy" width="800" height="500"><span>Aplicaciones de Google Sheets →</span></a>
   </div>
 </section>
 
