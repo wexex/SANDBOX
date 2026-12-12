@@ -23,10 +23,11 @@
   .hero h1 em { font-style:normal; color:var(--acento); display:inline-block; transform:rotate(-2deg); }
   .hero p { color:var(--suave); font-size:19px; max-width:460px; margin:0 0 26px; }
   .collage { position:relative; height:460px; }
-  .collage img { position:absolute; object-fit:cover; border:3px solid var(--fondo); box-shadow:0 18px 40px rgba(0,0,0,.5); }
-  .collage .c1 { width:30%; height:58%; left:0; top:24%; border-radius:120px 120px 20px 20px; transform:rotate(-3deg); }
+  .collage img { position:absolute; object-fit:cover; border:3px solid var(--fondo); box-shadow:0 18px 40px rgba(0,0,0,.5); cursor:zoom-in; transform:rotate(var(--r,0deg)); transition:transform .3s, box-shadow .3s, border-color .3s; }
+  .collage img:hover, .collage img:focus-visible { transform:translateY(-10px) rotate(0deg) scale(1.06); z-index:5; border-color:var(--acento); box-shadow:0 26px 50px rgba(255,90,54,.35); outline:none; }
+  .collage .c1 { width:30%; height:58%; left:0; top:24%; border-radius:120px 120px 20px 20px; --r:-3deg; }
   .collage .c2 { width:40%; height:80%; left:30%; top:0; border-radius:20px 20px 120px 120px; z-index:2; }
-  .collage .c3 { width:30%; height:58%; right:0; top:32%; border-radius:120px 120px 20px 20px; transform:rotate(3deg); }
+  .collage .c3 { width:30%; height:58%; right:0; top:32%; border-radius:120px 120px 20px 20px; --r:3deg; }
   .collage .sello { position:absolute; z-index:3; right:-2%; top:-4%; background:var(--acento2); color:#111; font-weight:900; width:96px; height:96px; border-radius:50%; display:flex; align-items:center; justify-content:center; text-align:center; font-size:13px; line-height:1.1; transform:rotate(12deg); }
   .cinta { background:var(--acento); color:#111; overflow:hidden; white-space:nowrap; transform:rotate(-1.2deg); margin:18px -20px; padding:12px 0; font-weight:900; text-transform:uppercase; letter-spacing:.06em; }
   .cinta div { display:inline-block; animation:marquee 38s linear infinite; }
@@ -95,10 +96,10 @@
     <p>Cortes, color y peinados con personalidad. Elige tu estilo y reserva en un momento por WhatsApp.</p>
     <a class="boton" href="https://wa.me/34600000000?text=Hola%2C%20quiero%20reservar%20cita." target="_blank" rel="noopener">Reservar por WhatsApp</a>
   </div>
-  <div class="collage" aria-hidden="true">
-    <img class="c1" src="img/hombre/mullet.jpg" alt="">
-    <img class="c2" src="img/mujer/pixie.jpg" alt="">
-    <img class="c3" src="img/mujer/rizos-definidos.jpg" alt="">
+  <div class="collage">
+    <img class="c1" src="img/hombre/mullet.jpg" alt="Mullet moderno" data-grande="img/hombre/mullet.jpg" data-titulo="Mullet moderno" tabindex="0">
+    <img class="c2" src="img/mujer/pixie.jpg" alt="Pixie corto" data-grande="img/mujer/pixie.jpg" data-titulo="Pixie corto" tabindex="0">
+    <img class="c3" src="img/mujer/rizos-definidos.jpg" alt="Rizos definidos" data-grande="img/mujer/rizos-definidos.jpg" data-titulo="Rizos definidos" tabindex="0">
     <div class="sello">16 estilos<br>distintos</div>
   </div>
 </div>
@@ -179,6 +180,11 @@
   var visor = document.getElementById('visor'), img = visor.querySelector('img'), pie = visor.querySelector('figcaption');
   document.querySelectorAll('.peinado').forEach(function (b) {
     b.addEventListener('click', function () { img.src = b.dataset.grande; img.alt = b.dataset.titulo; pie.textContent = b.dataset.titulo; visor.hidden = false; });
+  });
+  document.querySelectorAll('.collage img').forEach(function (b) {
+    function abrir() { img.src = b.dataset.grande; img.alt = b.dataset.titulo; pie.textContent = b.dataset.titulo; visor.hidden = false; }
+    b.addEventListener('click', abrir);
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter') abrir(); });
   });
   visor.addEventListener('click', function () { visor.hidden = true; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') visor.hidden = true; });
