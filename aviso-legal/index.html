@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso legal · Desarrollo web para negocios locales</title>
+<meta name="theme-color" content="#2563eb">
+<style>
+  :root { --color: #2563eb; --oscuro: #14213d; --suave: #5b6578; --claro: #f3f6fc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: var(--oscuro); line-height: 1.6; }
+  header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e6eaf2; z-index: 5; }
+  .barra { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: auto; padding: 14px 24px; }
+  .marca { font-weight: 800; color: var(--color); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .marca span { color: var(--oscuro); font-size: 15px; }
+  .aviso { background: #fff4d6; color: #7a5a00; text-align: center; font-size: 13px; padding: 8px; }
+  .cabecera { text-align: center; padding: 56px 24px 36px; background: linear-gradient(180deg, var(--claro), #fff); }
+  .cabecera h1 { font-size: clamp(26px, 4.5vw, 40px); margin: 0 0 10px; }
+  .cabecera p { color: var(--suave); margin: 0; }
+  article { max-width: 760px; margin: auto; padding: 40px 24px 56px; }
+  article h2 { font-size: 20px; margin: 30px 0 8px; color: var(--color); }
+  article p, article li { color: var(--oscuro); font-size: 16px; }
+  article ul { padding-left: 22px; }
+  a { color: var(--color); }
+  .volver { display: inline-block; margin-top: 24px; background: var(--color); color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  footer { text-align: center; color: var(--suave); font-size: 13px; padding: 22px; border-top: 1px solid #e6eaf2; }
+  @media (max-width: 640px) { .barra { flex-direction: column; gap: 6px; padding: 10px 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="marca" href="../" aria-label="Inicio">
+      <span>Desarrollo web para negocios</span>
+    </a>
+    <nav><a href="../#contacto" style="margin-left:18px;color:#14213d;text-decoration:none;font-size:14px">Contacto</a></nav>
+  </div>
+</header>
+
+<section class="cabecera">
+  <h1>Aviso legal</h1>
+  <p>Información según la Ley 34/2002 (LSSI-CE)</p>
+</section>
+
+<article>
+  <h2>1. Titular del sitio</h2>
+  <p>Este sitio web pertenece a Víctor Guerrero (Wexex Webs).</p>
+  <ul>
+    <li><strong>NIF:</strong> [pendiente: indicar]</li>
+    <li><strong>Domicilio:</strong> [pendiente: indicar]</li>
+    <li><strong>Correo de contacto:</strong> <a href="mailto:wexex.automation@gmail.com">wexex.automation@gmail.com</a></li>
+    <li><strong>Teléfono:</strong> [pendiente: indicar]</li>
+  </ul>
+
+  <h2>2. Objeto</h2>
+  <p>Esta web presenta los servicios de diseño y desarrollo de páginas web para negocios locales. El acceso y uso del sitio implica la aceptación de este aviso.</p>
+
+  <h2>3. Propiedad intelectual</h2>
+  <p>Los textos, diseños, imágenes y código de esta web son propiedad de su titular, salvo que se indique lo contrario. Queda prohibida su reproducción sin autorización, salvo para uso personal.</p>
+
+  <h2>4. Responsabilidad</h2>
+  <p>El titular procura que la información sea correcta y actualizada, pero no garantiza que esté libre de errores. No se responsabiliza del uso que se haga de la información ni de los daños derivados de interrupciones del servicio.</p>
+
+  <h2>5. Enlaces externos</h2>
+  <p>Esta web puede contener enlaces a sitios de terceros. El titular no controla sus contenidos ni responde de ellos.</p>
+
+  <h2>6. Protección de datos</h2>
+  <p>El tratamiento de datos personales se describe en la <a href="../privacidad/">política de privacidad</a>.</p>
+
+  <h2>7. Legislación aplicable</h2>
+  <p>Este aviso se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales del domicilio del consumidor, cuando sea aplicable.</p>
+
+  <a class="volver" href="../">Volver al inicio</a>
+</article>
+
+<footer>© <span id="anio"></span> · Desarrollo web para negocios locales · <a href="../privacidad/">Política de privacidad</a> · <a href="./">Aviso legal</a></footer>
+<script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+</body>
+</html>
