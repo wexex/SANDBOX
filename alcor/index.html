@@ -69,6 +69,9 @@
   #ventaja[hidden] { display:none; }
   #ventaja { padding-left:20px; }
   .sellos span.premio { border-style:solid; font-size:11px; font-weight:800; }
+  .sabores { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+  .sabores h3 { margin:0 0 6px; color:var(--almagra); }
+  .sabores p { margin:0; }
   .vacio { grid-column:1/-1; color:var(--suave); }
   .nota { font-size:13px; color:var(--suave); }
   .dos { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
@@ -136,8 +139,25 @@
 <section id="pueblo">
     <div class="caja">
       <h2>Sabor del Viso</h2>
-      <p>El <b>menudo</b> es el plato que más se asocia a El Viso del Alcor. Y de postre, los <b>pechugones</b>: bizcocho en triángulo con cidra y canela, cubierto de yema y azúcar, que se hace en el pueblo desde finales del siglo XIX.</p>
-      <p>A su lado, las <b>piececitas</b>, unas pastas de almendra muy de aquí.</p>
+      <p>En El Viso del Alcor se come de cuchara y se merienda con dulce. Esto es lo que da fama al pueblo.</p>
+      <div class="sabores">
+        <div>
+          <h3>De cuchara y de mesa</h3>
+          <p>El <b>menudo</b> es el plato con más fama del pueblo. Le acompañan <b>el ajo</b>, pariente del gazpacho, el propio <b>gazpacho</b>, el <b>rabo de toro</b> y el <b>pan de El Viso</b>.</p>
+        </div>
+        <div>
+          <h3>Los pechugones</h3>
+          <p>El dulce más conocido: un bizcocho en triángulo, con canela, cubierto de yema y azúcar. Se hacen desde <b>1875</b> y nadie sabe con certeza de dónde les viene el nombre. Se cuenta que Alfonso XIII los encargaba cuando iba de cacería a Doñana.</p>
+        </div>
+        <div>
+          <h3>Más dulces</h3>
+          <p>Las <b>piececitas</b>, pastas de almendra; las <b>torrijas</b> con miel; y las <b>magdalenas</b> y <b>suspiros</b> de las confiterías del pueblo.</p>
+        </div>
+        <div>
+          <h3>El Día del Chocolate</h3>
+          <p>La noche del <b>11 de septiembre</b>, víspera de la patrona, Santa María del Alcor, los vecinos sacan las mesas a la calle para tomar chocolate con dulces. El día 12 toca <b>potaje</b>.</p>
+        </div>
+      </div>
     </div>
 </section>
 
