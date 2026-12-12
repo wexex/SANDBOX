@@ -49,7 +49,12 @@
   .textos { flex:1 1 240px; display:grid; gap:8px; }
   .fila label.campo { display:block; }
   .campo input { width:100%; }
-  .venta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .venta { display:flex; gap:12px; align-items:flex-end; flex-wrap:wrap; }
+  .fila label.cifra { display:block; }
+  .cifra input { display:block; width:120px !important; }
+  .cifra input.antes { text-decoration:line-through; color:var(--suave); }
+  .cifra input.antes::placeholder { text-decoration:none; }
+  .fila label.agotado { padding-bottom:9px; }
   .aviso { color:var(--almagra); font-weight:700; margin:0; }
   .fila img.mini { width:96px; height:96px; object-fit:cover; border-radius:12px; flex:none; }
 </style>
@@ -99,6 +104,6 @@
   </div>
 </main>
 <script src="platos.js?v=2"></script>
-<script type="module" src="admin.js?v=4"></script>
+<script type="module" src="admin.js?v=5"></script>
 </body>
 </html>

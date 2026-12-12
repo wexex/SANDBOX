@@ -77,6 +77,7 @@
   .boton-panel:hover { background:#ffc53d; border-color:#ffc53d; }
   .boton-panel[hidden] { display:none; }
   @media (max-width:820px) { .boton-panel { margin-left:auto; padding:7px 10px; } .boton-panel span { display:none; } .boton-panel:not([hidden]) + .menu-caja { margin-left:0; } #b-cuenta span { max-width:110px; } }
+  .plato .precio s { font-size:13px; font-weight:400; color:var(--suave); margin-right:6px; }
   .vacio { grid-column:1/-1; color:var(--suave); }
   .nota { font-size:13px; color:var(--suave); }
   .dos { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
@@ -216,8 +217,9 @@ const fotoDe = (cambio, id) => /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test
 function ofertas(cambios) {
   $('ofertas-lista').innerHTML = Object.entries(OFERTAS).map(([id, [plato, t, d, base, antes]]) => {
     const c = cambios[id] || {}, p = typeof c.precio === 'number' ? c.precio : base;
+    const previo = typeof c.antes === 'number' ? c.antes : antes;
     const foto = c.foto ? fotoDe(c, plato) : `img/${plato}.jpg`;
-    return `<article class="oferta${c.agotado ? ' agotado' : ''}"><img src="${foto}" alt="" loading="lazy"><div><h3>${esc(c.nombre || t)}</h3><p>${esc(c.descripcion || d)}</p><div class="precio">${antes > p ? `<s>${eur(antes)}</s>` : ''}${eur(p)}${c.agotado ? ' <b>Agotado hoy</b>' : ''}</div></div></article>`;
+    return `<article class="oferta${c.agotado ? ' agotado' : ''}"><img src="${foto}" alt="" loading="lazy"><div><h3>${esc(c.nombre || t)}</h3><p>${esc(c.descripcion || d)}</p><div class="precio">${previo > p ? `<s>${eur(previo)}</s>` : ''}${eur(p)}${c.agotado ? ' <b>Agotado hoy</b>' : ''}</div></div></article>`;
   }).join('');
 }
 ofertas({});
@@ -237,7 +239,7 @@ function carta() {
   const lista = Object.entries(PLATOS).filter(([, [c, n, d, , al]]) =>
     (categoria === 'Todo' || c === categoria) && sinTildes(n + ' ' + d).includes(q) && !al.some(a => fuera.includes(a)));
   $('carta-lista').innerHTML = lista.map(([id, [, n, d, p, al]]) =>
-    `<article class="plato${PLATOS[id].agotado ? ' agotado' : ''}"><button type="button" class="foto" data-ver="${id}" aria-label="Ver ${esc(n)}"><img src="${PLATOS[id].foto || `img/${id}.jpg`}" alt="${esc(n)}" loading="lazy"></button><div><h3>${esc(n)}</h3><p>${esc(d)}</p><small>${al.length ? 'Contiene: ' + al.join(', ') : 'Sin alérgenos declarados'}</small><footer><span class="precio">${eur(p)}</span>${PLATOS[id].agotado ? '<b>Agotado hoy</b>' : ''}</footer></div></article>`).join('')
+    `<article class="plato${PLATOS[id].agotado ? ' agotado' : ''}"><button type="button" class="foto" data-ver="${id}" aria-label="Ver ${esc(n)}"><img src="${PLATOS[id].foto || `img/${id}.jpg`}" alt="${esc(n)}" loading="lazy"></button><div><h3>${esc(n)}</h3><p>${esc(d)}</p><small>${al.length ? 'Contiene: ' + al.join(', ') : 'Sin alérgenos declarados'}</small><footer><span class="precio">${PLATOS[id].antes > p ? `<s>${eur(PLATOS[id].antes)}</s>` : ''}${eur(p)}</span>${PLATOS[id].agotado ? '<b>Agotado hoy</b>' : ''}</footer></div></article>`).join('')
     || '<p class="vacio">No hay platos con esos filtros.</p>';
 }
 $('buscar').oninput = carta;
@@ -267,6 +269,7 @@ window.aplicarCarta = cambios => {
     p[2] = c.descripcion || p.descBase;
     p[3] = typeof c.precio === 'number' ? c.precio : p.base;
     p.foto = c.foto ? fotoDe(c, id) : '';
+    p.antes = typeof c.antes === 'number' ? c.antes : 0;
     p.agotado = !!c.agotado;
   }
   ofertas(cambios);

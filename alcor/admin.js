@@ -44,8 +44,8 @@ function pintarClientes() {
 
 // Menús (ofertas) y platos, cada uno con su categoría.
 const articulos = () => [
-  ...Object.entries(OFERTAS).map(([id, [plato, nombre, desc, precio]]) => ({ id, categoria: "Menús", nombre, desc, precio, original: `img/${plato}.jpg` })),
-  ...Object.entries(PLATOS).map(([id, [categoria, nombre, desc, precio]]) => ({ id, categoria, nombre, desc, precio, original: `img/${id}.jpg` }))
+  ...Object.entries(OFERTAS).map(([id, [plato, nombre, desc, precio, antes]]) => ({ id, categoria: "Menús", nombre, desc, precio, antes, original: `img/${plato}.jpg` })),
+  ...Object.entries(PLATOS).map(([id, [categoria, nombre, desc, precio]]) => ({ id, categoria, nombre, desc, precio, antes: 0, original: `img/${id}.jpg` }))
 ];
 const MAX_FOTO = 60000, MAX_CARTA = 950000; // Firestore admite 1 MB por documento
 
@@ -102,8 +102,11 @@ function filaDe(a, c) {
   const agotado = Object.assign(nodo("input"), { type: "checkbox", checked: !!c.agotado });
   const etiqueta = nodo("label", "", "agotado");
   etiqueta.append(agotado, "Agotado");
+  // Precio anterior: si es mayor que el precio, la web lo muestra tachado.
+  const antes = Object.assign(nodo("input", "", "antes"), { type: "number", min: "0", step: "0.1", placeholder: "Sin oferta", value: (typeof c.antes === "number" ? c.antes : a.antes) || "" });
+  const cifra = (rotulo, input) => { const e = nodo("label", "", "cifra"); e.append(nodo("small", rotulo), input); return e; };
   const venta = nodo("div", "", "venta");
-  venta.append(precio, "€", etiqueta);
+  venta.append(cifra("Antes (tachado) €", antes), cifra("Precio €", precio), etiqueta);
 
   fila.append(foto, textos, venta);
   return fila;
@@ -127,10 +130,13 @@ $("guardar").onclick = async () => {
     const nombre = fila.querySelector(".nombre").value.trim(), descripcion = fila.querySelector(".descripcion").value.trim();
     if (!(precio >= 0)) { $("guardado").textContent = `Revisa el precio de ${a.nombre}: está vacío o es negativo.`; return; }
     if (!nombre) { $("guardado").textContent = `Falta el título de ${a.nombre}.`; return; }
+    const antes = parseFloat(fila.querySelector(".antes").value) || 0;
+    if (antes && antes <= precio) { $("guardado").textContent = `En ${nombre}, el precio tachado debe ser mayor que el precio (o déjalo vacío).`; return; }
     const cambio = platos[a.id] = { precio, agotado: fila.querySelector("[type=checkbox]").checked };
     // Solo se guarda lo que cambia respecto a la carta original.
     if (nombre !== a.nombre) cambio.nombre = nombre;
     if (descripcion && descripcion !== a.desc) cambio.descripcion = descripcion;
+    if (antes !== a.antes) cambio.antes = antes;
     if (fila.foto) cambio.foto = fila.foto;
   }
   if (JSON.stringify(platos).length > MAX_CARTA) { $("guardado").textContent = "Hay demasiadas fotos subidas: vuelve alguna a la original."; return; }
