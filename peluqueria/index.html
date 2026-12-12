@@ -25,9 +25,20 @@
   .horario { max-width:520px; margin:auto; }
   .horario div { display:flex; justify-content:space-between; border-bottom:1px solid #e6eaf2; padding:10px 0; }
   .aviso { text-align:center; color:var(--suave); font-size:14px; margin-top:14px; }
-  .fotos { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-  .foto { border-radius:16px; overflow:hidden; background:#efe6d8 center/cover no-repeat; min-height:220px; position:relative; }
-  .foto span { position:absolute; left:12px; bottom:12px; background:rgba(255,255,255,.92); padding:6px 12px; border-radius:999px; font-size:14px; font-weight:700; }
+  .pestanas { display:flex; justify-content:center; gap:10px; margin:0 0 24px; }
+  .pestanas button { font:inherit; font-weight:700; padding:10px 22px; border-radius:999px; border:1.5px solid var(--color); background:#fff; color:var(--color); cursor:pointer; }
+  .pestanas button[aria-selected="true"] { background:var(--color); color:#fff; }
+  .galeria { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+  .galeria[hidden] { display:none; }
+  .peinado { margin:0; border-radius:16px; overflow:hidden; background:#efe6d8; position:relative; cursor:zoom-in; aspect-ratio:3/4; padding:0; border:0; display:block; width:100%; }
+  .peinado img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .25s; }
+  .peinado:hover img, .peinado:focus-visible img { transform:scale(1.04); }
+  .peinado span { position:absolute; left:10px; bottom:10px; right:10px; background:rgba(255,255,255,.92); padding:6px 12px; border-radius:999px; font-size:14px; font-weight:700; text-align:center; color:var(--oscuro); }
+  .visor { position:fixed; inset:0; background:rgba(15,15,15,.88); display:flex; align-items:center; justify-content:center; padding:20px; z-index:10; cursor:zoom-out; }
+  .visor[hidden] { display:none; }
+  .visor figure { margin:0; max-width:min(560px,100%); }
+  .visor img { max-width:100%; max-height:82vh; border-radius:12px; display:block; margin:auto; }
+  .visor figcaption { color:#fff; text-align:center; margin-top:10px; font-weight:700; }
   footer { text-align:center; color:var(--suave); font-size:14px; padding:30px 24px; border-top:1px solid #e6eaf2; }
 </style>
 </head>
@@ -55,15 +66,36 @@
   <p class="aviso">Precios orientativos. El importe final se confirma al reservar.</p>
 </section>
 
-<section>
-  <h2>Trabajos</h2>
-  <div class="fotos">
-    <div class="foto" style="background-image:url(img/corte-hombre.jpg)"><span>Corte de hombre</span></div>
-    <div class="foto" style="background-image:url(img/corte-mujer.jpg)"><span>Corte de mujer</span></div>
-    <div class="foto" style="background-image:url(img/color-mujer.jpg)"><span>Color</span></div>
-    <div class="foto" style="background-image:url(img/peinado-especial.jpg)"><span>Peinados especiales</span></div>
+<section id="peinados">
+  <h2>Peinados</h2>
+  <div class="pestanas" role="tablist" aria-label="Galería de peinados">
+    <button type="button" role="tab" id="tab-mujer" aria-controls="gal-mujer" aria-selected="true">Mujer</button>
+    <button type="button" role="tab" id="tab-hombre" aria-controls="gal-hombre" aria-selected="false">Hombre</button>
   </div>
+  <div class="galeria" id="gal-mujer" role="tabpanel" aria-labelledby="tab-mujer">
+      <button type="button" class="peinado" data-grande="img/mujer/melena-capas.jpg" data-titulo="Melena en capas"><img src="img/mujer/melena-capas.jpg" alt="Melena en capas" loading="lazy" width="864" height="1152"><span>Melena en capas</span></button>
+      <button type="button" class="peinado" data-grande="img/mujer/recogido-bajo.jpg" data-titulo="Recogido bajo trenzado"><img src="img/mujer/recogido-bajo.jpg" alt="Recogido bajo trenzado" loading="lazy" width="864" height="1152"><span>Recogido bajo trenzado</span></button>
+      <button type="button" class="peinado" data-grande="img/mujer/bob-liso.jpg" data-titulo="Bob liso"><img src="img/mujer/bob-liso.jpg" alt="Bob liso" loading="lazy" width="864" height="1152"><span>Bob liso</span></button>
+      <button type="button" class="peinado" data-grande="img/mujer/ondas-largas.jpg" data-titulo="Ondas largas"><img src="img/mujer/ondas-largas.jpg" alt="Ondas largas" loading="lazy" width="864" height="1152"><span>Ondas largas</span></button>
+      <button type="button" class="peinado" data-grande="img/mujer/mono-alto-flequillo.jpg" data-titulo="Moño alto con flequillo"><img src="img/mujer/mono-alto-flequillo.jpg" alt="Moño alto con flequillo" loading="lazy" width="864" height="1152"><span>Moño alto con flequillo</span></button>
+      <button type="button" class="peinado" data-grande="img/mujer/trenza-lateral.jpg" data-titulo="Trenza lateral"><img src="img/mujer/trenza-lateral.jpg" alt="Trenza lateral" loading="lazy" width="864" height="1152"><span>Trenza lateral</span></button>
+      <button type="button" class="peinado" data-grande="img/mujer/pixie.jpg" data-titulo="Pixie corto"><img src="img/mujer/pixie.jpg" alt="Pixie corto" loading="lazy" width="864" height="1152"><span>Pixie corto</span></button>
+      <button type="button" class="peinado" data-grande="img/mujer/rizos-definidos.jpg" data-titulo="Rizos definidos"><img src="img/mujer/rizos-definidos.jpg" alt="Rizos definidos" loading="lazy" width="864" height="1152"><span>Rizos definidos</span></button>
+  </div>
+  <div class="galeria" id="gal-hombre" role="tabpanel" aria-labelledby="tab-hombre" hidden>
+      <button type="button" class="peinado" data-grande="img/hombre/degradado-textura.jpg" data-titulo="Degradado con textura"><img src="img/hombre/degradado-textura.jpg" alt="Degradado con textura" loading="lazy" width="864" height="1152"><span>Degradado con textura</span></button>
+      <button type="button" class="peinado" data-grande="img/hombre/undercut-flequillo-rizado.jpg" data-titulo="Undercut con flequillo rizado"><img src="img/hombre/undercut-flequillo-rizado.jpg" alt="Undercut con flequillo rizado" loading="lazy" width="864" height="1152"><span>Undercut con flequillo rizado</span></button>
+      <button type="button" class="peinado" data-grande="img/hombre/raya-clasica.jpg" data-titulo="Raya clásica"><img src="img/hombre/raya-clasica.jpg" alt="Raya clásica" loading="lazy" width="864" height="1152"><span>Raya clásica</span></button>
+      <button type="button" class="peinado" data-grande="img/hombre/afro-corto.jpg" data-titulo="Afro corto"><img src="img/hombre/afro-corto.jpg" alt="Afro corto" loading="lazy" width="864" height="1152"><span>Afro corto</span></button>
+      <button type="button" class="peinado" data-grande="img/hombre/mullet.jpg" data-titulo="Mullet moderno"><img src="img/hombre/mullet.jpg" alt="Mullet moderno" loading="lazy" width="864" height="1152"><span>Mullet moderno</span></button>
+      <button type="button" class="peinado" data-grande="img/hombre/rubio-platino.jpg" data-titulo="Rubio platino"><img src="img/hombre/rubio-platino.jpg" alt="Rubio platino" loading="lazy" width="864" height="1152"><span>Rubio platino</span></button>
+      <button type="button" class="peinado" data-grande="img/hombre/degradado-diseno.jpg" data-titulo="Degradado con diseño"><img src="img/hombre/degradado-diseno.jpg" alt="Degradado con diseño" loading="lazy" width="864" height="1152"><span>Degradado con diseño</span></button>
+      <button type="button" class="peinado" data-grande="img/hombre/french-crop.jpg" data-titulo="French crop"><img src="img/hombre/french-crop.jpg" alt="French crop" loading="lazy" width="864" height="1152"><span>French crop</span></button>
+  </div>
+  <p class="aviso">Imágenes de muestra generadas con IA para esta demo.</p>
 </section>
+
+<div class="visor" id="visor" hidden role="dialog" aria-label="Foto ampliada"><figure><img alt=""><figcaption></figcaption></figure></div>
 
 <section>
   <h2>Horario</h2>
@@ -75,5 +107,25 @@
 </section>
 
 <footer>Demo de peluquería · Datos de contacto de prueba</footer>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('.pestanas [role=tab]');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (o) {
+        var on = o === t;
+        o.setAttribute('aria-selected', on);
+        document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+    });
+  });
+  var visor = document.getElementById('visor'), img = visor.querySelector('img'), pie = visor.querySelector('figcaption');
+  document.querySelectorAll('.peinado').forEach(function (b) {
+    b.addEventListener('click', function () { img.src = b.dataset.grande; img.alt = b.dataset.titulo; pie.textContent = b.dataset.titulo; visor.hidden = false; });
+  });
+  visor.addEventListener('click', function () { visor.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') visor.hidden = true; });
+})();
+</script>
 </body>
 </html>
