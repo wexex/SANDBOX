@@ -69,7 +69,7 @@ $("guardar").onclick = async () => {
 };
 
 $("entrar").onclick = () => { $("aviso").textContent = ""; entrar().catch(fallo); };
-$("salir").onclick = $("salir2").onclick = () => signOut(auth);
+$("salir").onclick = () => signOut(auth);
 $("codigo").oninput = pintarClientes;
 $("recargar").onclick = () => cargarClientes().catch(fallo);
 
@@ -80,9 +80,7 @@ onAuthStateChanged(auth, u => {
   $("salir").hidden = !u;
   $("aviso").textContent = "";
   $("correo").textContent = u ? u.email : "";
-  $("quien").textContent = u && !dueno ? `Has entrado como ${u.email}, que no es la cuenta del local. Entra con la del negocio.` : "Solo para la cuenta del local.";
-  $("entrar").textContent = u && !dueno ? "Entrar con otra cuenta" : "Entrar con Google";
-  $("salir2").hidden = !u || dueno;
+  $("quien").textContent = u && !dueno ? `Has entrado como ${u.email}, que no es la cuenta del local.` : "Solo para la cuenta del local.";
   if (pararCarta) { pararCarta(); pararCarta = null; }
   if (!dueno) { clientes = []; $("clientes").replaceChildren(); return; }
   cargarClientes().catch(fallo);
