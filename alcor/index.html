@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Alcorería · Cocina de El Viso (demo)</title>
+<style>
+  :root { --almagra:#a3231b; --albero:#f2b21b; --cal:#fff7ea; --tinta:#34170f; --suave:#7c6258; --oliva:#2f6b3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,"Segoe UI",Roboto,sans-serif; background:var(--cal); color:var(--tinta); line-height:1.5; overflow-x:clip; }
+  button, input, select { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  a { color:inherit; }
+  .demo { background:var(--tinta); color:#ffe9bd; text-align:center; font-size:12px; padding:5px 10px; }
+  header { position:sticky; top:0; z-index:10; background:#fff; border-bottom:4px solid var(--albero); }
+  .barra { max-width:1140px; margin:auto; padding:10px 20px; display:flex; align-items:center; gap:22px; }
+  .marca { font:900 24px Georgia,serif; color:var(--almagra); text-decoration:none; white-space:nowrap; }
+  nav { display:flex; gap:18px; font-weight:700; }
+  nav a { text-decoration:none; }
+  nav a:hover { color:var(--almagra); }
+  #estado { margin-left:auto; font-size:13px; font-weight:700; white-space:nowrap; }
+  .carrito { background:var(--tinta); color:#fff; border:0; border-radius:99px; padding:10px 18px; font-weight:800; white-space:nowrap; }
+  .carrito.salta { animation:salta .4s; }
+  @keyframes salta { 50% { transform:scale(1.15); } }
+  .portada { position:relative; min-height:460px; background:var(--tinta) url(img/portada.jpg) center right/cover; display:flex; align-items:center; }
+  .portada::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(40,12,5,.88) 20%,rgba(40,12,5,.35) 55%,transparent); }
+  .portada div { position:relative; width:100%; max-width:1140px; margin:auto; padding:50px 20px; color:#fff; }
+  .portada h1 { font:900 clamp(38px,6vw,72px)/1 Georgia,serif; margin:0 0 14px; max-width:560px; }
+  .portada p { font-size:19px; max-width:440px; margin:0 0 24px; }
+  .boton { display:inline-block; border:0; border-radius:99px; background:var(--albero); color:var(--tinta); font-weight:900; padding:14px 26px; text-decoration:none; transition:transform .15s; }
+  .boton:hover { transform:translateY(-2px); }
+  section { max-width:1140px; margin:auto; padding:44px 20px 0; scroll-margin-top:70px; }
+  h2 { font:900 clamp(28px,4vw,40px)/1.1 Georgia,serif; margin:0 0 18px; color:var(--almagra); }
+  .ofertas { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px; }
+  .oferta { flex:0 0 min(340px,85%); scroll-snap-align:start; display:flex; gap:12px; background:#fff; border-radius:20px; border:2px dashed var(--albero); padding:12px; }
+  .oferta img { width:108px; height:108px; object-fit:cover; border-radius:14px; }
+  .oferta h3 { margin:0; font-size:17px; }
+  .oferta p { margin:2px 0 8px; font-size:13px; color:var(--suave); }
+  .precio { font-weight:900; font-size:20px; color:var(--almagra); white-space:nowrap; }
+  .precio s { font-size:13px; color:var(--suave); font-weight:400; margin-right:6px; }
+  .add { border:0; border-radius:99px; background:var(--almagra); color:#fff; font-weight:800; padding:7px 16px; }
+  .filtros { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+  .chip { border:2px solid var(--almagra); background:transparent; color:var(--almagra); border-radius:99px; padding:6px 16px; font-weight:800; }
+  .chip[aria-pressed="true"] { background:var(--almagra); color:#fff; }
+  #buscar { flex:1 1 200px; border:2px solid #e8d8bd; border-radius:99px; padding:7px 16px; background:#fff; }
+  details { margin-bottom:18px; font-size:14px; }
+  summary { cursor:pointer; font-weight:700; }
+  details label { display:inline-flex; gap:5px; margin:8px 14px 0 0; }
+  #carta-lista { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+  .plato { background:#fff; border-radius:22px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(52,23,15,.08); transition:transform .25s, box-shadow .25s; }
+  .plato:hover { transform:translateY(-5px); box-shadow:0 14px 30px rgba(52,23,15,.18); }
+  .plato .foto { border:0; padding:0; cursor:zoom-in; aspect-ratio:4/3; overflow:hidden; background:#eee; }
+  .plato .foto img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+  .plato:hover .foto img { transform:scale(1.07); }
+  .plato div { padding:14px 16px; display:flex; flex-direction:column; flex:1; }
+  .plato h3 { margin:0; font-size:18px; }
+  .plato p { margin:4px 0; color:var(--suave); font-size:14px; }
+  .plato small { color:var(--suave); font-size:12px; }
+  .plato footer { margin-top:auto; padding-top:10px; display:flex; justify-content:space-between; align-items:center; }
+  .vacio { grid-column:1/-1; color:var(--suave); }
+  .nota { font-size:13px; color:var(--suave); }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .caja { background:#fff; border-radius:22px; padding:24px; }
+  .caja h2 { font-size:28px; }
+  .sellos { display:flex; flex-wrap:wrap; gap:8px; }
+  .sellos span { width:42px; height:42px; border-radius:50%; border:2px dashed var(--albero); display:flex; align-items:center; justify-content:center; }
+  .sellos span.lleno { background:var(--albero); border-style:solid; }
+  .pie { margin-top:54px; background:var(--tinta); color:#f0ddc4; text-align:center; padding:30px 20px 100px; font-size:14px; }
+  .fondo { position:fixed; inset:0; background:rgba(20,8,4,.6); z-index:20; }
+  .panel { position:fixed; top:0; right:0; bottom:0; width:min(420px,100%); background:#fff; z-index:21; padding:20px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
+  [hidden] { display:none !important; }
+  .linea { display:flex; align-items:center; gap:10px; border-bottom:1px solid #f0e4cf; padding-bottom:8px; }
+  .linea span:first-child { flex:1; }
+  .linea button, .cerrar { border:1px solid #e0cfae; background:#fff; border-radius:50%; width:30px; height:30px; font-weight:900; }
+  .panel textarea, .panel select { width:100%; border:2px solid #e8d8bd; border-radius:12px; padding:8px 10px; font:inherit; }
+  .total { display:flex; justify-content:space-between; font-size:22px; font-weight:900; }
+  .enviar { background:var(--oliva); color:#fff; text-align:center; }
+  .visor { position:fixed; inset:0; background:rgba(20,8,4,.93); z-index:30; display:flex; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+  .visor figure { margin:0; max-width:900px; color:#fff; text-align:center; font-weight:800; }
+  .visor img { max-width:100%; max-height:80vh; border-radius:18px; display:block; margin:0 auto 10px; }
+  @media (max-width:820px) { nav, #estado { display:none; } .carrito { margin-left:auto; } .dos { grid-template-columns:1fr; }
+    .portada { min-height:520px; align-items:flex-end; background-position:80% top; }
+    .portada::before { background:linear-gradient(0deg,rgba(40,12,5,.95) 30%,rgba(40,12,5,.15)); } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<p class="demo" style="margin:0">⚠️ Demostración: negocio, precios, alérgenos y teléfono son de ejemplo. Imágenes generadas con IA.</p>
+<header>
+  <div class="barra">
+    <a class="marca" href="#">La Alcorería</a>
+    <nav><a href="#ofertas">Ofertas</a><a href="#carta">Carta</a><a href="#pueblo">Sabor del Viso</a><a href="#donde">Dónde estamos</a></nav>
+    <span id="estado"></span>
+    <button type="button" class="carrito" id="abrir">🛒 <span id="total-barra">0,00 €</span></button>
+  </div>
+</header>
+
+<div class="portada">
+  <div>
+    <h1>El Viso se come con las manos</h1>
+    <p>Menudo, pringá y pechugones. Pídelo en tres toques y pásate a recogerlo.</p>
+    <a class="boton" href="#carta">Pedir ahora</a>
+  </div>
+</div>
+
+<section id="ofertas">
+  <h2>Ofertas del pueblo</h2>
+  <div class="ofertas" id="ofertas-lista"></div>
+</section>
+
+<section id="carta">
+  <h2>La carta</h2>
+  <div class="filtros" id="filtros"><input id="buscar" type="search" placeholder="🔎 Buscar plato…" aria-label="Buscar plato"></div>
+  <details><summary>Ocultar platos que lleven…</summary><div id="alergenos"></div></details>
+  <div id="carta-lista"></div>
+  <p class="nota">Alérgenos orientativos de ejemplo. En un negocio real se confirman con la cocina antes de publicar.</p>
+</section>
+
+<section id="pueblo">
+  <div class="dos">
+    <div class="caja">
+      <h2>Sabor del Viso</h2>
+      <p>El <b>menudo</b> es el plato que más se asocia a El Viso del Alcor. Y de postre, los <b>pechugones</b>: bizcocho en triángulo con cidra y canela, cubierto de yema y azúcar, que se hace en el pueblo desde finales del siglo XIX.</p>
+      <p>A su lado, las <b>piececitas</b>, unas pastas de almendra muy de aquí.</p>
+    </div>
+    <div class="caja">
+      <h2>Tu cartón de sellos</h2>
+      <p>Un sello por pedido. Con 8, un pechugón invitado. Sin registro: se guarda en tu propio móvil.</p>
+      <div class="sellos" id="sellos"></div>
+    </div>
+  </div>
+</section>
+
+<section id="donde">
+  <div class="caja">
+    <h2>Dónde estamos</h2>
+    <p><b>Calle de Ejemplo, 1 · 41520 El Viso del Alcor (Sevilla)</b><br>Martes a viernes 13:00–16:00 y 20:00–23:30 · Sábado y domingo 13:00–23:30 · Lunes cerrado</p>
+    <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=El+Viso+del+Alcor+Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+</section>
+
+<div class="pie">La Alcorería · Demostración de web de pedidos · Sin cookies ni registro</div>
+
+<div class="fondo" id="fondo" hidden></div>
+<aside class="panel" id="panel" hidden aria-label="Tu pedido">
+  <div class="total"><span>Tu pedido</span><button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">✕</button></div>
+  <div id="lineas"></div>
+  <label>¿Cómo lo quieres? <select id="modo"><option>Recoger en el local</option><option>A domicilio en El Viso</option></select></label>
+  <label>Nota para la cocina <textarea id="nota" rows="2" placeholder="Sin cebolla, hora de recogida…"></textarea></label>
+  <div class="total"><span>Total</span><span id="total"></span></div>
+  <a class="boton enviar" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+  <span class="nota">No se paga en la web. El negocio confirma el pedido por WhatsApp.</span>
+</aside>
+
+<div class="visor" id="visor" hidden role="dialog" aria-label="Foto ampliada"><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<script>
+// id: [categoría, nombre, descripción, precio, alérgenos]
+const PLATOS = {
+  menudo:['Guisos','Menudo del Viso','Con garbanzos y hierbabuena, en cazuela',8.5,[]],
+  rabo:['Guisos','Rabo de toro','Estofado al vino, con patatas',15,['sulfitos']],
+  carrillada:['Guisos','Carrillada al vino tinto','Con patatas panaderas',12,['sulfitos']],
+  pringa:['Tapas','Montaditos de pringá','Dos unidades, pan crujiente',4.5,['gluten']],
+  croquetas:['Tapas','Croquetas caseras','De jamón, seis unidades',7.5,['gluten','lácteos','huevo']],
+  salmorejo:['Fresquito','Salmorejo','Con huevo y jamón',5.5,['gluten','huevo']],
+  gazpacho:['Fresquito','Gazpacho','Vaso grande, bien frío',3,[]],
+  'ensalada-naranja':['Fresquito','Ensalada de naranja','Con bacalao y aceitunas negras',7,['pescado']],
+  pechugones:['Dulces','Pechugones','Tres unidades, cidra, canela y yema',6,['gluten','huevo']],
+  piececitas:['Dulces','Piececitas','Pastas de almendra, bandeja pequeña',5,['frutos secos','huevo']],
+  torrija:['Dulces','Torrija con helado','Caramelizada, con vainilla',5,['gluten','lácteos','huevo']]
+};
+const OFERTAS = {
+  'of-domingo':['menudo','Domingo de menudo','2 cazuelas de menudo y 2 gazpachos',19.9,23],
+  'of-tapeo':['pringa','Tapeo para dos','Pringá, croquetas y 2 gazpachos',15.5,18],
+  'of-merienda':['pechugones','Merienda visueña','Pechugones y piececitas',9.5,11]
+};
+const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+const $ = id => document.getElementById(id);
+const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+const nombre = id => OFERTAS[id] ? OFERTAS[id][1] : PLATOS[id][1];
+const precio = id => OFERTAS[id] ? OFERTAS[id][3] : PLATOS[id][3];
+let pedido = leer('alcor-pedido', {});
+Object.keys(pedido).forEach(id => { if (!PLATOS[id] && !OFERTAS[id]) delete pedido[id]; });
+let categoria = 'Todo';
+
+$('ofertas-lista').innerHTML = Object.entries(OFERTAS).map(([id, [foto, t, d, p, antes]]) =>
+  `<article class="oferta"><img src="img/${foto}.jpg" alt="" loading="lazy"><div><h3>${t}</h3><p>${d}</p><div class="precio"><s>${eur(antes)}</s>${eur(p)}</div><button type="button" class="add" data-add="${id}">Añadir</button></div></article>`).join('');
+
+['Todo', ...new Set(Object.values(PLATOS).map(p => p[0]))].forEach(c => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = c; b.setAttribute('aria-pressed', c === categoria);
+  b.onclick = () => { categoria = c; document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); carta(); };
+  $('filtros').insertBefore(b, $('buscar'));
+});
+$('alergenos').innerHTML = [...new Set(Object.values(PLATOS).flatMap(p => p[4]))].map(a => `<label><input type="checkbox" value="${a}">${a}</label>`).join('');
+
+const sinTildes = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function carta() {
+  const q = sinTildes($('buscar').value.trim());
+  const fuera = [...document.querySelectorAll('#alergenos input:checked')].map(i => i.value);
+  const lista = Object.entries(PLATOS).filter(([, [c, n, d, , al]]) =>
+    (categoria === 'Todo' || c === categoria) && sinTildes(n + ' ' + d).includes(q) && !al.some(a => fuera.includes(a)));
+  $('carta-lista').innerHTML = lista.map(([id, [, n, d, p, al]]) =>
+    `<article class="plato"><button type="button" class="foto" data-ver="${id}" aria-label="Ver ${n}"><img src="img/${id}.jpg" alt="${n}" loading="lazy"></button><div><h3>${n}</h3><p>${d}</p><small>${al.length ? 'Contiene: ' + al.join(', ') : 'Sin alérgenos declarados'}</small><footer><span class="precio">${eur(p)}</span><button type="button" class="add" data-add="${id}">Añadir</button></footer></div></article>`).join('')
+    || '<p class="vacio">No hay platos con esos filtros.</p>';
+}
+$('buscar').oninput = carta;
+$('alergenos').onchange = carta;
+
+function pintar() {
+  const items = Object.entries(pedido);
+  const total = items.reduce((s, [id, n]) => s + precio(id) * n, 0);
+  $('total').textContent = $('total-barra').textContent = eur(total);
+  $('lineas').innerHTML = items.map(([id, n]) =>
+    `<div class="linea"><span>${nombre(id)}</span><button type="button" data-menos="${id}" aria-label="Quitar uno">−</button><b>${n}</b><button type="button" data-add="${id}" aria-label="Añadir uno">+</button><span>${eur(precio(id) * n)}</span></div>`).join('')
+    || '<p class="nota">Todavía no has añadido nada.</p>';
+  const texto = ['Hola, quiero hacer un pedido:', ...items.map(([id, n]) => `• ${n} × ${nombre(id)}`), `Total: ${eur(total)}`, $('modo').value, $('nota').value.trim()].filter(Boolean).join('\n');
+  if (items.length) $('enviar').href = 'https://wa.me/34600000000?text=' + encodeURIComponent(texto);
+  else $('enviar').removeAttribute('href');
+  $('enviar').style.opacity = items.length ? 1 : .45;
+  guardar('alcor-pedido', pedido);
+}
+function sellos() {
+  const n = leer('alcor-sellos', 0);
+  $('sellos').innerHTML = Array.from({ length: 8 }, (_, i) => `<span class="${i < n ? 'lleno' : ''}">${i < n ? '⭐' : i + 1}</span>`).join('');
+}
+function panel(ver) { $('panel').hidden = $('fondo').hidden = !ver; }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-add],[data-menos],[data-ver]');
+  if (!b) return;
+  const { add, menos, ver } = b.dataset;
+  if (ver) { const img = $('visor').querySelector('img'); img.src = `img/${ver}.jpg`; img.alt = nombre(ver); $('visor').querySelector('figcaption').textContent = nombre(ver); $('visor').hidden = false; return; }
+  if (add) { pedido[add] = (pedido[add] || 0) + 1; const c = $('abrir'); c.classList.remove('salta'); void c.offsetWidth; c.classList.add('salta'); }
+  if (menos && --pedido[menos] <= 0) delete pedido[menos];
+  pintar();
+});
+$('abrir').onclick = () => panel(true);
+$('cerrar').onclick = $('fondo').onclick = () => panel(false);
+$('visor').onclick = () => $('visor').hidden = true;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('visor').hidden = true; panel(false); } });
+$('modo').onchange = $('nota').oninput = pintar;
+$('enviar').onclick = () => { if (!$('enviar').hasAttribute('href')) return; guardar('alcor-sellos', (leer('alcor-sellos', 0) % 8) + 1); sellos(); };
+
+(function () {
+  const d = new Date(), dia = d.getDay(), m = d.getHours() * 60 + d.getMinutes();
+  const tramos = dia === 1 ? [] : (dia === 0 || dia === 6) ? [[780, 1410]] : [[780, 960], [1200, 1410]];
+  $('estado').textContent = tramos.some(t => m >= t[0] && m < t[1]) ? '🟢 Abierto ahora' : '🔴 Cerrado ahora';
+})();
+carta(); pintar(); sellos();
+</script>
+</body>
+</html>
