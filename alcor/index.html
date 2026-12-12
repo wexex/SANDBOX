@@ -66,6 +66,9 @@
   #menu-cuenta p { margin:0; padding:8px 12px; font-size:13px; color:var(--suave); border-bottom:1px solid #eee; overflow-wrap:anywhere; }
   #menu-cuenta a, #menu-cuenta button { display:block; width:100%; box-sizing:border-box; text-align:left; font:inherit; font-size:15px; font-weight:700; color:var(--tinta); background:none; border:0; border-radius:9px; padding:11px 12px; text-decoration:none; cursor:pointer; }
   #menu-cuenta a:hover, #menu-cuenta button:hover { background:var(--cal); }
+  #ventaja[hidden] { display:none; }
+  #ventaja { padding-left:20px; }
+  .sellos span.premio { border-style:solid; font-size:11px; font-weight:800; }
   .vacio { grid-column:1/-1; color:var(--suave); }
   .nota { font-size:13px; color:var(--suave); }
   .dos { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
@@ -100,7 +103,7 @@
       <div id="menu-cuenta" hidden>
         <p id="m-correo"></p>
         <button type="button" id="m-entrar">Entrar con Google</button>
-        <a href="#micarton" id="m-carton">Mi cartón de sellos</a>
+        <a href="#micarton" id="m-carton">Ventajas de tener cuenta</a>
         <a href="admin.html" id="m-panel">Panel del local</a>
         <button type="button" id="m-cambiar">Cambiar de cuenta</button>
         <button type="button" id="m-salir">Cerrar sesión</button>
@@ -138,8 +141,13 @@
       <p>A su lado, las <b>piececitas</b>, unas pastas de almendra muy de aquí.</p>
     </div>
     <div class="caja" id="micarton">
-      <h2>Tu cartón de sellos</h2>
+      <h2 id="titulo-carton">Ventajas de tener cuenta</h2>
       <p>Un sello por visita. Con <b>8 sellos en el mismo mes</b>, un plato gratis.</p>
+      <ul id="ventaja">
+        <li>Sumas un sello en cada visita.</li>
+        <li>Al juntar 8 en el mes, eliges un plato gratis.</li>
+        <li>Ves en tu móvil cuántos te faltan, sin cartón de papel.</li>
+      </ul>
       <div class="sellos" id="sellos"></div>
       <p id="sellos-texto"></p>
       <div id="sin-sesion">
@@ -153,7 +161,7 @@
         <button type="button" class="chip" id="b-borrar">Borrar mi cartón</button>
       </div>
       <p class="nota" id="cuenta-error" role="alert"></p>
-      <div id="ir-panel" hidden><p>Has entrado como dueño del local. El cartón de sellos es para clientes.</p><p><a class="boton" href="admin.html">Ir al panel del local</a></p></div>
+      <div id="ir-panel" hidden><p>Has entrado como dueño del local: no acumulas sellos. Arriba ves lo que consiguen tus clientes.</p><p><a class="boton" href="admin.html">Ir al panel del local</a></p></div>
     </div>
   </div>
 </section>

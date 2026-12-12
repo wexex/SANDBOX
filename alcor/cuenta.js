@@ -16,7 +16,14 @@ function carton(sellos, canjes) {
     ? `¡Enhorabuena! Tienes ${libres} plato${libres > 1 ? "s" : ""} gratis. Enseña tu código al pedirlo.`
     : `Llevas ${sellos} sello${sellos === 1 ? "" : "s"} en ${mes}. Te faltan ${SELLOS_POR_PREMIO - enCarton} para un plato gratis.`;
 }
-carton(0, 0);
+// Quien no es cliente (sin sesión o dueño) no tiene sellos: ve un cartón de muestra y la ventaja.
+function muestra(esCliente) {
+  $("titulo-carton").textContent = esCliente ? "Tu cartón de sellos" : "Ventajas de tener cuenta";
+  $("ventaja").hidden = esCliente;
+  $("sellos-texto").hidden = !esCliente;
+  if (!esCliente) $("sellos").innerHTML = Array.from({ length: SELLOS_POR_PREMIO }, (_, i) => i === SELLOS_POR_PREMIO - 1 ? '<span class="premio">Gratis</span>' : `<span>${i + 1}</span>`).join("");
+}
+muestra(false);
 
 let paradas = [];
 const parar = () => { paradas.forEach(f => f()); paradas = []; };
@@ -36,7 +43,7 @@ function pintarMenu(u) {
   const dueno = esDueno(u);
   $("m-correo").textContent = u ? u.email : "No has entrado";
   $("m-entrar").hidden = !!u;
-  $("m-carton").hidden = dueno;
+  $("m-carton").textContent = u && !dueno ? "Mi cartón de sellos" : "Ventajas de tener cuenta";
   $("m-panel").hidden = !!u && !dueno;
   $("m-panel").textContent = u ? "Panel del local" : "Acceso del local";
   $("m-cambiar").hidden = $("m-salir").hidden = !u;
@@ -63,13 +70,15 @@ onAuthStateChanged(auth, async u => {
   $("correo").textContent = u ? "Cuenta: " + u.email : "";
   // El dueño no tiene cartón: se le indica y se le manda a su panel.
   const dueno = esDueno(u);
-  for (const id of ["sellos", "sellos-texto", "datos-cliente", "b-borrar"]) $(id).hidden = dueno;
+  for (const id of ["datos-cliente", "b-borrar"]) $(id).hidden = dueno;
+  muestra(!!u && !dueno);
   $("cuenta-error").textContent = "";
   $("b-cuenta").querySelector("span").textContent = u ? (esDueno(u) ? "Local: " : "") + u.email.split("@")[0] : "Entrar";
   $("b-cuenta").title = u ? u.email : "";
   pintarMenu(u);
   const b = $("b-borrar"); delete b.dataset.seguro; b.textContent = "Borrar mi cartón";
-  if (!u || dueno) return carton(0, 0);
+  if (!u || dueno) return;
+  carton(0, 0);
   const codigo = u.uid.slice(0, 6).toUpperCase();
   $("codigo").textContent = codigo;
   try {
