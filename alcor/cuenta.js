@@ -21,8 +21,27 @@ carton(0, 0);
 let paradas = [];
 const parar = () => { paradas.forEach(f => f()); paradas = []; };
 
-$("b-entrar").onclick = () => { $("cuenta-error").textContent = ""; entrar().catch(fallo); };
+const acceder = () => { $("cuenta-error").textContent = ""; entrar().catch(e => { fallo(e); $("micarton").scrollIntoView(); }); };
+$("b-entrar").onclick = acceder;
 $("b-salir").onclick = () => signOut(auth);
+
+// Ventana de opciones del botón de la barra.
+const menu = (abrir) => { $("menu-cuenta").hidden = !abrir; $("b-cuenta").setAttribute("aria-expanded", abrir); };
+$("b-cuenta").onclick = e => { e.preventDefault(); menu($("menu-cuenta").hidden); };
+document.addEventListener("click", e => { if (!e.target.closest("#b-cuenta")) menu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
+$("m-entrar").onclick = $("m-cambiar").onclick = acceder;
+$("m-salir").onclick = () => signOut(auth);
+function pintarMenu(u) {
+  const dueno = esDueno(u);
+  $("m-correo").textContent = u ? u.email : "No has entrado";
+  $("m-entrar").hidden = !!u;
+  $("m-carton").hidden = dueno;
+  $("m-panel").hidden = !!u && !dueno;
+  $("m-panel").textContent = u ? "Panel del local" : "Acceso del local";
+  $("m-cambiar").hidden = $("m-salir").hidden = !u;
+}
+pintarMenu(null);
 $("b-borrar").onclick = async () => {
   const b = $("b-borrar");
   if (!b.dataset.seguro) { b.dataset.seguro = 1; b.textContent = "Pulsa otra vez para borrar tu cartón"; return; }
@@ -48,6 +67,7 @@ onAuthStateChanged(auth, async u => {
   $("cuenta-error").textContent = "";
   $("b-cuenta").querySelector("span").textContent = u ? (esDueno(u) ? "Local: " : "") + u.email.split("@")[0] : "Entrar";
   $("b-cuenta").title = u ? u.email : "";
+  pintarMenu(u);
   const b = $("b-borrar"); delete b.dataset.seguro; b.textContent = "Borrar mi cartón";
   if (!u || dueno) return carton(0, 0);
   const codigo = u.uid.slice(0, 6).toUpperCase();
