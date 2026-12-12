@@ -14,7 +14,8 @@ const app = initializeApp({
   appId: "1:916894982677:web:eaa131522b4ecf0acfa41c"
 });
 export const auth = getAuth(app), db = getFirestore(app);
-export const entrar = () => signInWithPopup(auth, new GoogleAuthProvider());
+// "select_account": Google pregunta siempre con qué cuenta entrar.
+export const entrar = () => { const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" }); return signInWithPopup(auth, p); };
 export const esDueno = u => !!(u && u.email === NEGOCIO && u.emailVerified);
 export const sub = (uid, n) => collection(db, "alcor_tarjetas", uid, n);
 export const delMes = (uid, n) => { const d = new Date(); return query(sub(uid, n), where("creado", ">=", Timestamp.fromDate(new Date(d.getFullYear(), d.getMonth(), 1)))); };

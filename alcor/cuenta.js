@@ -41,6 +41,7 @@ onAuthStateChanged(auth, async u => {
   $("sin-sesion").hidden = !!u;
   $("con-sesion").hidden = !u;
   $("ir-panel").hidden = !esDueno(u);
+  $("correo").textContent = u ? "Has entrado como " + u.email : "";
   $("cuenta-error").textContent = "";
   $("b-cuenta").querySelector("span").textContent = u ? (u.displayName || "Mi cartón").split(" ")[0] : "Entrar";
   const b = $("b-borrar"); delete b.dataset.seguro; b.textContent = "Borrar mi cartón";

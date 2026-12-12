@@ -37,13 +37,14 @@
 <body>
 <header>
   <b>Panel del local</b>
-  <span><a href="./">Ver la web</a> <button type="button" id="salir" hidden>Cerrar sesión</button></span>
+  <span><span id="correo"></span> <a href="./">Ver la web</a> <button type="button" id="salir" hidden>Cerrar sesión</button></span>
 </header>
 <main>
   <div class="caja" id="puerta">
     <h2>Acceso del dueño</h2>
-    <p>Solo para la cuenta del local.</p>
+    <p id="quien">Solo para la cuenta del local.</p>
     <button type="button" id="entrar">Entrar con Google</button>
+    <button type="button" class="claro" id="salir2" hidden>Cerrar sesión</button>
   </div>
   <p class="aviso" id="aviso" role="alert"></p>
   <div id="panel" hidden>
