@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del local · La Alcorería</title>
+<style>
+  :root { --almagra:#a3231b; --albero:#f2b21b; --cal:#fff7ea; --tinta:#34170f; --suave:#7c6258; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,"Segoe UI",Roboto,sans-serif; background:var(--cal); color:var(--tinta); line-height:1.5; }
+  [hidden] { display:none !important; }
+  button, input { font:inherit; color:inherit; }
+  button { cursor:pointer; border:0; border-radius:99px; background:var(--almagra); color:#fff; font-weight:800; padding:8px 16px; }
+  button:disabled { opacity:.5; }
+  button.claro { background:transparent; color:var(--almagra); border:2px solid var(--almagra); }
+  header { background:var(--tinta); color:#fff; padding:14px 20px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  header b { font:900 22px Georgia,serif; }
+  header a { color:var(--albero); font-weight:700; }
+  header button { background:var(--albero); color:var(--tinta); }
+  main { max-width:900px; margin:auto; padding:20px; display:grid; gap:18px; }
+  .caja { background:#fff; border-radius:20px; padding:20px; }
+  h2 { font:900 24px Georgia,serif; color:var(--almagra); margin:0 0 12px; }
+  .cifras { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .cifras div { background:#fff; border-radius:20px; padding:16px; text-align:center; font-size:13px; color:var(--suave); }
+  .cifras b { display:block; font-size:32px; color:var(--almagra); }
+  input { border:2px solid #e8d8bd; border-radius:12px; padding:7px 12px; background:#fff; }
+  #codigo { text-transform:uppercase; width:200px; max-width:100%; }
+  .fila { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid #f0e4cf; }
+  .fila span { flex:1 1 160px; }
+  .fila small { display:block; color:var(--suave); }
+  .fila input[type=number] { width:100px; }
+  .fila label { display:flex; gap:6px; align-items:center; }
+  .aviso { color:var(--almagra); font-weight:700; margin:0; }
+</style>
+</head>
+<body>
+<header>
+  <b>Panel del local</b>
+  <span><a href="./">Ver la web</a> <button type="button" id="salir" hidden>Cerrar sesión</button></span>
+</header>
+<main>
+  <div class="caja" id="puerta">
+    <h2>Acceso del dueño</h2>
+    <p>Solo para la cuenta del local.</p>
+    <button type="button" id="entrar">Entrar con Google</button>
+  </div>
+  <p class="aviso" id="aviso" role="alert"></p>
+  <div id="panel" hidden>
+    <main style="padding:0">
+      <div class="cifras">
+        <div><b id="n-clientes">0</b>clientes</div>
+        <div><b id="n-sellos">0</b>sellos este mes</div>
+        <div><b id="n-premios">0</b>platos gratis pendientes</div>
+      </div>
+      <section class="caja">
+        <h2>Clientes</h2>
+        <input id="codigo" maxlength="30" placeholder="Código o nombre" aria-label="Buscar por código o nombre">
+        <button type="button" class="claro" id="recargar">Actualizar</button>
+        <div id="clientes"></div>
+      </section>
+      <section class="caja">
+        <h2>Carta</h2>
+        <p>Cambia precios o marca lo agotado y pulsa Guardar. Los clientes lo ven al momento.</p>
+        <div id="carta"></div>
+        <p><button type="button" id="guardar">Guardar carta</button> <span id="guardado"></span></p>
+      </section>
+    </main>
+  </div>
+</main>
+<script src="platos.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

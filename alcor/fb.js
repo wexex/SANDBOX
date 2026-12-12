@@ -1,0 +1,25 @@
+// Conexión con Firebase y ayudas comunes de la web y del panel del local.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, getDocs, query, where, onSnapshot, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+export { signOut, onAuthStateChanged, collection, doc, setDoc, addDoc, deleteDoc, getDocs, query, where, onSnapshot, serverTimestamp };
+
+export const SELLOS_POR_PREMIO = 8;                 // sellos en el mismo mes para un plato gratis
+export const NEGOCIO = "wexex.automation@gmail.com"; // cuenta del dueño (igual que en las reglas)
+
+const app = initializeApp({
+  apiKey: "AIzaSyBRSSVCoZkkszGPofJ1CRGNv3Pj1gPFU78",
+  authDomain: "wexex-chat.firebaseapp.com",
+  projectId: "wexex-chat",
+  appId: "1:916894982677:web:eaa131522b4ecf0acfa41c"
+});
+export const auth = getAuth(app), db = getFirestore(app);
+export const entrar = () => signInWithPopup(auth, new GoogleAuthProvider());
+export const esDueno = u => !!(u && u.email === NEGOCIO && u.emailVerified);
+export const sub = (uid, n) => collection(db, "alcor_tarjetas", uid, n);
+export const delMes = (uid, n) => { const d = new Date(); return query(sub(uid, n), where("creado", ">=", Timestamp.fromDate(new Date(d.getFullYear(), d.getMonth(), 1)))); };
+export const cartaDoc = doc(db, "alcor_carta", "estado");
+export const mes = new Intl.DateTimeFormat("es-ES", { month: "long" }).format(new Date());
+export const premios = (sellos, canjes) => Math.max(Math.floor(sellos / SELLOS_POR_PREMIO) - canjes, 0);
+export const mensajeError = e => e && e.code === "permission-denied"
+  ? "Sin permiso: faltan las reglas de Firebase o esta no es la cuenta del local." : "No se ha podido completar. Inténtalo de nuevo.";
