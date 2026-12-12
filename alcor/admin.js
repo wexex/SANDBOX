@@ -52,7 +52,8 @@ function pintarCarta(cambios) {
     const etiqueta = nodo("label");
     etiqueta.append(agotado, "Agotado");
     fila.dataset.id = id;
-    fila.append(datos, precio, "€", etiqueta);
+    const mini = Object.assign(document.createElement("img"), { src: `img/${id}.jpg`, alt: "", loading: "lazy", className: "mini" });
+    fila.append(mini, datos, precio, "€", etiqueta);
     return fila;
   }));
 }
